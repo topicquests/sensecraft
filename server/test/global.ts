@@ -13,23 +13,29 @@ export const adminInfo = {
 export async function mochaGlobalSetup() {
   execSync("./scripts/db_updater.py -d test init");
   execSync("./scripts/db_updater.py -d test deploy");
-  processes.push(new WaitingProc("postgrest", ["postgrest_test.conf"]));
+  processes.push(
+    new WaitingProc(
+      "postgrest",
+      ["postgrest_test.conf"],
+      "listening on",
+      false,
+      "SIGKILL",
+    ),
+  );
   processes.push(
     new WaitingProc(
       "MailHog",
       ["-auth-file", "mailhog_test_auth"],
-      "Creating API v2"
-    )
+      "Creating API v2",
+    ),
   );
-  processes.push(
-    new WaitingProc("node", ["dist/server/dispatcher/main.js", "test"])
-  );
+  processes.push(new WaitingProc("node", ["dispatcher/main.js", "test"]));
   await Promise.all(processes.map((wp) => wp.ready()));
   // first user will be admin
   await axiosUtil.call("create_member", adminInfo);
 }
 
 exports.mochaGlobalTeardown = async function () {
-  processes.map((wp) => wp.terminate());
+  await Promise.all(processes.map((wp) => wp.terminate()));
   if (!process.env.NOREVERT) execSync("./scripts/db_updater.py -d test revert");
 };

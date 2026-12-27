@@ -26,16 +26,19 @@ export class WaitingProc {
   proc: ChildProcessWithoutNullStreams;
   sentinel: string;
   echo: boolean | undefined;
+  signal: NodeJS.Signals;
   constructor(
     command: string,
     params?: string[],
     sentinel?: string,
-    echo?: boolean
+    echo?: boolean,
+    signal?: NodeJS.Signals,
   ) {
     this.procname = command;
     this.proc = spawn(command, params);
-    this.sentinel = sentinel || "Listening on";
+    this.sentinel = sentinel ?? "Listening on";
     this.echo = echo;
+    this.signal = signal ?? "SIGTERM";
   }
   async ready(): Promise<void> {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -55,11 +58,11 @@ export class WaitingProc {
     this.proc.stdout.on("data", wakeup);
     return ready;
   }
-  signal(sig: NodeJS.Signals) {
+  send_signal(sig: NodeJS.Signals) {
     this.proc.kill(sig);
   }
   terminate() {
-    this.signal("SIGHUP");
+    this.send_signal(this.signal);
   }
 }
 
@@ -87,7 +90,7 @@ const postgrest_operators = Object.fromEntries(
     "nxl",
     "adj",
     "not",
-  ].map((x) => [x, true])
+  ].map((x) => [x, true]),
 );
 
 export type multiId = { [id: string]: number | string };
@@ -99,7 +102,7 @@ class AxiosUtil {
   }
   headers(
     token?: string,
-    headers: { [key: string]: string } = {}
+    headers: { [key: string]: string } = {},
   ): { headers?: { [key: string]: string } } {
     if (token) headers.Authorization = `Bearer ${token}`;
     return Object.keys(headers).length ? { headers } : {};
@@ -112,7 +115,7 @@ class AxiosUtil {
         postgrest_operators[String(value).split(".")[0]]
           ? value
           : `eq.${value}`,
-      ])
+      ]),
     );
   }
 
@@ -190,7 +193,7 @@ class AxiosUtil {
         const response = await this.axios.post(
           `/rpc/${fn}`,
           params,
-          this.headers(token)
+          this.headers(token),
         );
         return response.data;
       }
@@ -205,7 +208,7 @@ export const axiosUtil = new AxiosUtil("http://127.0.0.1:3000");
 
 export async function add_members(
   members: Partial<Member>[],
-  adminToken: string
+  adminToken: string,
 ) {
   const memberIds: { [handle: string]: number } = {};
   const memberTokens: { [handle: string]: string } = {};
@@ -214,14 +217,14 @@ export async function add_members(
       memberIds[member.handle as string] = await axiosUtil.call(
         "create_member",
         member,
-        adminToken
+        adminToken,
       );
       if (adminToken) {
         await axiosUtil.update(
           "members",
           { email: member.email! },
           { confirmed: true },
-          adminToken
+          adminToken,
         );
       }
       memberTokens[member.handle as string] = await axiosUtil.call(
@@ -229,7 +232,7 @@ export async function add_members(
         {
           mail: member.email,
           pass: member.password,
-        }
+        },
       );
     } catch (error) {
       console.error(error);
@@ -249,7 +252,7 @@ export function get_system_role_by_name(roles: Role[], name: string) {
 
 export async function delete_members(
   memberIds: { [handle: string]: number },
-  adminToken: string
+  adminToken: string,
 ) {
   for (const memberId of Object.values(memberIds || {})) {
     await axiosUtil.delete("members", { id: memberId }, adminToken);
@@ -260,7 +263,7 @@ export async function add_nodes(
   nodes: Partial<PseudoNode>[],
   quest_id: number,
   member_tokens: { [id: string]: string },
-  node_ids: { [key: string]: number }
+  node_ids: { [key: string]: number },
 ) {
   node_ids = node_ids || {};
   for (const nodeData of nodes) {
@@ -281,7 +284,7 @@ export async function add_nodes(
     const id_data = await axiosUtil.create(
       "conversation_node",
       node,
-      member_token
+      member_token,
     );
     if (id) node_ids[id] = parseInt(id_data.id);
   }
@@ -291,7 +294,7 @@ export async function add_nodes(
 export async function delete_nodes(
   nodes: string[],
   node_ids: { [id: string]: number },
-  adminToken: string
+  adminToken: string,
 ) {
   for (const local_id of nodes) {
     const id = node_ids[local_id];

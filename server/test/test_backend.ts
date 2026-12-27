@@ -28,33 +28,39 @@ export const guildCreatorInfo = {
 async function frontendSetup() {
   execSync("./scripts/db_updater.py -d test init");
   execSync("./scripts/db_updater.py -d test deploy");
-  processes.push(new WaitingProc("postgrest", ["postgrest_test.conf"]));
   processes.push(
-    new WaitingProc("node", ["dist/server/dispatcher/main.js", "test"])
+    new WaitingProc(
+      "postgrest",
+      ["postgrest_test.conf"],
+      "listening on",
+      false,
+      "SIGKILL",
+    ),
   );
+  processes.push(new WaitingProc("node", ["dispatcher/main.js", "test"]));
   processes.push(
     new WaitingProc(
       "MailHog",
       ["-auth-file", "mailhog_test_auth"],
-      "Creating API v2"
-    )
+      "Creating API v2",
+    ),
   );
   await Promise.all(processes.map((wp) => wp.ready()));
   await axiosUtil.call("create_member", adminInfo);
   // auto confirmed and admin because first member
   await axiosUtil.call("create_member", questCreatorInfo);
   execSync(
-    "python3 scripts/add_permissions.py -d test -c -u questCreator -p createQuest"
+    "python3 scripts/add_permissions.py -d test -c -u questCreator -p createQuest",
   );
   await axiosUtil.call("create_member", guildCreatorInfo);
   execSync(
-    "python3 scripts/add_permissions.py -d test -c -u guildCreator -p createGuild"
+    "python3 scripts/add_permissions.py -d test -c -u guildCreator -p createGuild",
   );
   console.log("Ready");
 }
 
 async function frontendTeardown() {
-  await Promise.all(processes.map((wp) => wp.signal("SIGTERM")));
+  await Promise.all(processes.map((wp) => wp.terminate()));
   if (!process.env.NOREVERT) execSync("./scripts/db_updater.py -d test revert");
 }
 

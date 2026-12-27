@@ -2,13 +2,9 @@
   "extends": "@tsconfig/recommended/tsconfig.json",
   "compilerOptions": {
     "noImplicitAny": true,
-    "moduleResolution": "node",
-    "sourceMap": true,
-    "outDir": "dist",
-    "baseUrl": ".",
-    "paths": {
-      "*": ["node_modules/*"]
-    }
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "sourceMap": true
   },
   "include": ["dispatcher/**/*.ts"]
 }
