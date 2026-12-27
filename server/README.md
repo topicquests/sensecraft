@@ -10,16 +10,12 @@ This project currently uses [Postgrest](http://postgrest.org) as a RESTful base 
 
 ### Dependencies on Mac
 
-1. NodeJS: `brew install node@16`
+1. NodeJS: `brew install node@22`
 2. PostgreSQL: `brew install postgresql ; brew services start postgresql@14`
 3. Postgrest: `brew install postgrest`
 4. Core utils: `brew install coreutils`
-
-Note: The latest node v16.20.1 is not compatible with the older webpack version we're using.
-As a temporary workaround:
-
-1. `brew install nvm`
-2. `nvm install 16.20.0`
+5. `brew install nvm`
+6. `nvm install lts/jod`
 
 ### Testing dependencies on Mac
 
@@ -30,20 +26,20 @@ As a temporary workaround:
 
 1. NodeJS: `sudo apt install nodejs`
 2. PostgreSQL: `sudo apt install postgresql ; sudo systemctl enable postgresql`.
-   * You may also want to install a newer version of postgres as described here [here](https://www.postgresql.org/download/linux/ubuntu/)
-3. Postgrest: Download and install the [latest](https://github.com/PostgREST/postgrest/releases/latest) binary (last tested with [11.2.2](https://github.com/PostgREST/postgrest/releases/tag/v11.2.2)), decompress it and put it in your path (e.g. `/usr/local/bin`)
+   - You may also want to install a newer version of postgres as described here [here](https://www.postgresql.org/download/linux/ubuntu/)
+3. Postgrest: Download and install the [latest](https://github.com/PostgREST/postgrest/releases/latest) binary (last tested with [18.0.0.](https://github.com/PostgREST/postgrest/releases/tag/v18.0.0)), decompress it and put it in your path (e.g. `/usr/local/bin`)
 
 ### Testing dependencies on ubuntu
 
 1. Chromedriver: `sudo apt install chromium-chromedriver`
 2. [MailHog](https://github.com/mailhog/MailHog):
-   * `sudo apt-get -y install golang-go`
-   * `go install github.com/mailhog/MailHog@latest`
-   * Put `~/go/bin` in your `$PATH`
+   - `sudo apt-get -y install golang-go`
+   - `go install github.com/mailhog/MailHog@latest`
+   - Put `~/go/bin` in your `$PATH`
 
 ### linux, generic alternatives
 
-1. [NodeJS](https://nodejs.org/) 16 and [npm](https://www.npmjs.com/). Use the appropriate [package manager](https://nodejs.org/en/download/package-manager/) for your distribution.
+1. [NodeJS](https://nodejs.org/) 22 and [npm](https://www.npmjs.com/). Use the appropriate [package manager](https://nodejs.org/en/download/package-manager/) for your distribution.
 2. Postgrest: the linux-static build (linked above) is often the one you want.
 
 ### Installation procedure
@@ -78,24 +74,25 @@ Those three steps will also be run using
 It should be done whenever a file is added or updated in the `server/deploy` folder.
 (Do both of those with `-d production` before the verb to init/deploy the production database.)
 
-
 In `server`:
 `npm install`
 
 ## Start your app
 
 In `server`:
-```npm run dev```
+`npm run dev`
 
 Or, equivalently, in two separate terminals:
 
-```npm run socksrv```
+`npm run socksrv`
 and
+
 ```
 postgrest postgrest_development.conf
 ```
 
 Also, in `client` (in another terminal):
+
 ```
 ./node_modules/.bin/quasar dev
 ```
@@ -108,8 +105,8 @@ This script also allows adding or removing other permissions from a given user.
 
 ## Server side variables
 
-You will need to set some variables either before or after installation to define the email service. This depends on a mailing service to which you have access. Ideally, set them before by copying the `sensecraft_defaults.json.template` to `sensecraft_defaults.json` and similarly for `sensecraft_dev_defaults.json.template`. Then, adjust the initial smtp variables.Those correspond to [nodemailer](https://nodemailer.com/smtp/) variables in what should be an obvious way.  You can also adjust the email content. If you have not done so initially, you can do it and re-run the `scripts/initial_setup.py` script. These variables set the database defaults; the values can also be set in the administrative UI, but the defaults remain available.
+You will need to set some variables either before or after installation to define the email service. This depends on a mailing service to which you have access. Ideally, set them before by copying the `sensecraft_defaults.json.template` to `sensecraft_defaults.json` and similarly for `sensecraft_dev_defaults.json.template`. Then, adjust the initial smtp variables.Those correspond to [nodemailer](https://nodemailer.com/smtp/) variables in what should be an obvious way. You can also adjust the email content. If you have not done so initially, you can do it and re-run the `scripts/initial_setup.py` script. These variables set the database defaults; the values can also be set in the administrative UI, but the defaults remain available.
 
 ## Testing
 
-In both `server` and `client, run `npm test` and all your tests in the `test/` directory will be run.
+In both `server` and `client, run `npm test`and all your tests in the`test/` directory will be run.
