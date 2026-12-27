@@ -56,7 +56,7 @@
     "@tsconfig/recommended": "~1.0",
     "@types/libqp": "~1.1",
     "@types/luxon": "~3.7",
-    "@types/node": "^20",
+    "@types/node": "^22",
     "@typescript-eslint/eslint-plugin": "~8",
     "@typescript-eslint/parser": "~8",
     "@vitejs/plugin-vue": "~6",
@@ -88,7 +88,7 @@
     "wait-on": "~8.0"
   },
   "engines": {
-    "node": "^20 || ^18 || ^16 || ^14.19",
-    "npm": ">= 6.13.4"
+    "node": "^20 || ^22 || ^24",
+    "npm": ">= 10"
   }
 }
