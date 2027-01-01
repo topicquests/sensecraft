@@ -29,8 +29,6 @@ const selectors = {
   password: 'input[name="password"]',
   confirmPassword: 'input[name="confirmPassword"]',
   registerButton: 'button[name="registerButton"]',
-  inlineError: '.text-red.text-caption',
-  notification: '.q-notifications__list--bottom .q-notification',
 };
 
 /**
@@ -67,7 +65,7 @@ async function submit(page: Page) {
 }
 
 function notificationWithText(page: Page, text: string | RegExp) {
-  return page.locator(selectors.notification).filter({ hasText: text });
+  return page.getByRole('alert').filter({ hasText: text });
 }
 
 /**
@@ -109,9 +107,7 @@ test.describe('User registration page', () => {
 
     await submit(page);
 
-    await expect(
-      notificationWithText(page, /already exists/i),
-    ).toBeVisible();
+    await expect(notificationWithText(page, /already exists/i)).toBeVisible();
   });
 
   test('shows inline validation for missing email', async ({ page }) => {
@@ -125,8 +121,7 @@ test.describe('User registration page', () => {
 
     await submit(page);
 
-    await expect(page.locator(selectors.inlineError))
-      .toContainText(/invalid email/i);
+    await expect(page.getByText(/invalid email/i)).toBeVisible();
   });
 
   test('shows error notification for missing name', async ({ page }) => {
@@ -140,9 +135,7 @@ test.describe('User registration page', () => {
 
     await submit(page);
 
-    await expect(
-      notificationWithText(page, /missing name/i),
-    ).toBeVisible();
+    await expect(notificationWithText(page, /missing name/i)).toBeVisible();
   });
 
   test('shows error notification for missing handle', async ({ page }) => {
@@ -156,32 +149,28 @@ test.describe('User registration page', () => {
 
     await submit(page);
 
+    await expect(notificationWithText(page, /missing handle/i)).toBeVisible();
+  });
+
+  test('shows validation error for missing password', async ({ page }) => {
+    await fillRegistrationForm(page, {
+      email: 'existinguser@example.com',
+      name: 'Existing User',
+      handle: 'existinguser',
+      password: '',
+      confirmPassword: '',
+    });
+
+    await submit(page);
+
+    // Inline error (authoritative)
+    await expect(page.getByText(/password is required/i)).toBeVisible();
+
+    // Generic form-blocked notification
     await expect(
-      notificationWithText(page, /missing handle/i),
+      notificationWithText(page, /please fix errors/i),
     ).toBeVisible();
   });
-
- test('shows validation error for missing password', async ({ page }) => {
-  await fillRegistrationForm(page, {
-    email: 'existinguser@example.com',
-    name: 'Existing User',
-    handle: 'existinguser',
-    password: '',
-    confirmPassword: '',
-  });
-
-  await submit(page);
-
-  // Inline error (authoritative)
-  await expect(page.locator(selectors.inlineError))
-    .toContainText(/password is required/i);
-
-  // Generic form-blocked notification
-  await expect(
-    notificationWithText(page, /please fix errors/i),
-  ).toBeVisible();
-});
-
 
   test('shows inline validation for invalid email format', async ({ page }) => {
     await fillRegistrationForm(page, {
@@ -193,8 +182,7 @@ test.describe('User registration page', () => {
 
     await submit(page);
 
-    await expect(page.locator(selectors.inlineError))
-      .toContainText(/invalid email format/i);
+    await expect(page.getByText(/invalid email format/i)).toBeVisible();
   });
 
   test('shows inline validation for mismatched passwords', async ({ page }) => {
@@ -208,8 +196,7 @@ test.describe('User registration page', () => {
 
     await submit(page);
 
-    await expect(page.locator(selectors.inlineError))
-      .toContainText(/passwords do not match/i);
+    await expect(page.getByText(/passwords do not match/i)).toBeVisible();
 
     await expect(
       notificationWithText(page, /please fix errors/i),
@@ -218,7 +205,9 @@ test.describe('User registration page', () => {
     await expect(page).toHaveURL(/\/register$/);
   });
 
-  test('shows error for duplicate handle with a new email', async ({ page }) => {
+  test('shows error for duplicate handle with a new email', async ({
+    page,
+  }) => {
     await fillRegistrationForm(page, {
       email: 'handleclash@example.com',
       name: 'Handle Clash',
@@ -229,9 +218,7 @@ test.describe('User registration page', () => {
 
     await submit(page);
 
-    await expect(
-      notificationWithText(page, /already exists/i),
-    ).toBeVisible();
+    await expect(notificationWithText(page, /already exists/i)).toBeVisible();
 
     await expect(page).toHaveURL(/\/register$/);
   });

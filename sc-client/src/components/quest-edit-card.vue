@@ -196,6 +196,7 @@
         filled
         v-model="quest.handle"
         label="Handle"
+        data-test="quest-handle-input"
         input-class="quest-handle-input"
       />
     </div>

@@ -10,7 +10,7 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   webServer: {
-    command: 'quasar dev --port 9090',
+    command: 'npx --no-install quasar dev --port 9090',
     url: 'http://localhost:9090',
     reuseExistingServer: false,
     timeout: 120000,

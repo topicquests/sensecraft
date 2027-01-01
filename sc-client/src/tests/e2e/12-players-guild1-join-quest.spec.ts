@@ -204,9 +204,9 @@ test.describe('Player join quest from their guild', () => {
     // Player5's role chip is visible on the Team panel before leaving
     const teamCard = page.locator('#team-card');
     const player5Row = teamCard
-      .locator('.q-item')
+      .getByRole('listitem')
       .filter({ hasText: player5.handle! });
-    await expect(player5Row.locator('.q-chip')).toContainText('Researcher');
+    await expect(player5Row).toContainText('Researcher');
 
     // Leave the quest (quest is still in registration, no contribution made)
     const leaveButton = page.locator('[data-test="leave-quest-btn"]');
@@ -215,7 +215,7 @@ test.describe('Player join quest from their guild', () => {
 
     // Role no longer shows on the Team panel, reactively, without a reload
     await expect(leaveButton).toBeHidden();
-    await expect(player5Row.locator('.q-chip')).toHaveCount(0);
+    await expect(player5Row).not.toContainText('Researcher');
 
     // The "Play" button reappears, so the player can rejoin
     await expect(
@@ -229,6 +229,6 @@ test.describe('Player join quest from their guild', () => {
     await expect(
       questContainer.getByRole('button', { name: 'Go To Quest' }),
     ).toBeVisible();
-    await expect(player5Row.locator('.q-chip')).toContainText('Researcher');
+    await expect(player5Row).toContainText('Researcher');
   });
 });

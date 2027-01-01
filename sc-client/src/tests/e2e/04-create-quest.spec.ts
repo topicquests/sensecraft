@@ -32,18 +32,18 @@ test.describe('Quest creator Permission Flow', () => {
       .locator('[data-test="quest-title-input"]')
       .fill(mockQuest.name!);
     await page
-      .locator('[data-test="description-editor"] .q-editor__content')
+      .locator('[data-test="description-editor"] [contenteditable="true"]')
       .fill(mockQuest.description!);
     await page
-      .locator('input.start-input')
+      .locator('[data-test="start-input"]')
       .fill(`${startDate} ${startTime}`);
     await page
-      .locator('input.end-input')
+      .locator('[data-test="end-input"]')
       .fill(`${endDate} ${endTime}`);
     // Select the "Continuous" radio button
     await page.getByLabel('Continuous').check();
     await page 
-      .locator('input.quest-handle-input')
+      .locator('[data-test="quest-handle-input"]')
       .fill(mockQuest.handle!);
     // create flow
     await page.click('[data-test="create-quest-btn"]');
@@ -76,17 +76,17 @@ test.describe('Quest creation authorization', () => {
       .locator('[data-test="quest-title-input"]')
       .fill('Unauthorized Quest Attempt');
     await page
-      .locator('[data-test="description-editor"] .q-editor__content')
+      .locator('[data-test="description-editor"] [contenteditable="true"]')
       .fill('This quest should not be created.');
     await page
-      .locator('input.start-input')
+      .locator('[data-test="start-input"]')
       .fill(`${start.toFormat('yyyy-MM-dd')} ${start.toFormat('HH:mm')}`);
     await page
-      .locator('input.end-input')
+      .locator('[data-test="end-input"]')
       .fill(`${end.toFormat('yyyy-MM-dd')} ${end.toFormat('HH:mm')}`);
     await page.getByLabel('Continuous').check();
     await page
-      .locator('input.quest-handle-input')
+      .locator('[data-test="quest-handle-input"]')
       .fill('UnauthorizedQuestAttempt');
 
     await page.click('[data-test="create-quest-btn"]');

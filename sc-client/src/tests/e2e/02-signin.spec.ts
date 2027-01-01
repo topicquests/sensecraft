@@ -11,7 +11,7 @@ test.describe('User signin page', () => {
     await page.fill('input[name="pass"]', admin.password!);
     await page.click('button[name="loginBtn"]');
     await expect(
-      page.locator('.q-notification:has-text("You are logged in")'),
+      page.getByRole('alert').filter({ hasText: 'You are logged in' }),
     ).toBeVisible();
     await expect(page).toHaveURL(/.*lobby/);
     await page.click('button[name="dashboardInstruction"]');
@@ -22,7 +22,7 @@ test.describe('User signin page', () => {
     await page.fill('input[name="pass"]', 'wrongpassword');
     await page.click('button[name="loginBtn"]');
     await expect(
-      page.locator('.q-notification:has-text("Problem signing in")'),
+      page.getByRole('alert').filter({ hasText: 'Problem signing in' }),
     ).toBeVisible();
   });
   test('should goto confirm password page when forgot password link clicked', async ({
@@ -59,7 +59,7 @@ test.describe('User signin page', () => {
     await page.fill('input[name="pass"]', unconfirmedUser.password);
     await page.click('button[name="loginBtn"]');
     await expect(
-      page.locator('.q-notification:has-text("have not been confirmed")'),
+      page.getByRole('alert').filter({ hasText: 'have not been confirmed' }),
     ).toBeVisible();
     await expect(page).toHaveURL(/\/signin$/);
   });

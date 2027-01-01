@@ -16,7 +16,7 @@ test.describe('Quest Edit & Node Flow (Quest Creator)', () => {
       .fill(firstNode.title!);
 
     await page
-      .locator('[data-test="node-description-editor"] .q-editor__content')
+      .locator('[data-test="node-description-editor"] [contenteditable="true"]')
       .fill(firstNode.description!);
 
     // Type & status selectors are hidden for the root node: it is always

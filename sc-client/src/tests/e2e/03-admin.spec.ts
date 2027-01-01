@@ -24,8 +24,6 @@ const selectors = {
   createQuest: '[data-testid="checkbox-createQuest"]',
   createGuild: '[data-testid="checkbox-createGuild"]',
   updateBtn: '[data-testid="permissions-update"]',
-
-  notification: '.q-notification',
 };
 
 /**
@@ -49,12 +47,12 @@ async function goToAdminPage(page: Page) {
 
 async function selectMember(page: Page, handle: string) {
   await page.getByTestId('member-select').click();
-  await page.locator('.q-menu').getByText(handle, { exact: true }).click();
+  await page.getByRole('listbox').getByText(handle, { exact: true }).click();
 }
 
 async function expectPermissionsUpdated(page: Page) {
   await expect(
-    page.locator(selectors.notification).filter({
+    page.getByRole('alert').filter({
       hasText: /permissions updated successfully/i,
     }),
   ).toBeVisible();

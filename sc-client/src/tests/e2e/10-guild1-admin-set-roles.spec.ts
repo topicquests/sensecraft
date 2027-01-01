@@ -29,13 +29,13 @@ test.describe('Guild1 – Admin role assignment', () => {
     await registerButton.click();
 
     const notification = page
-      .locator('.q-notification')
+      .getByRole('alert')
       .filter({ hasText: /registered/i });
 
     await expect(notification).toBeVisible({ timeout: 5000 });
   });
 
-  test('Guild admin removes Researcher and adds Game leader', async ({ page }) => {
+  test('Guild admin adds Game leader', async ({ page }) => {
     await addRoleToMember(page, guildCreator1.handle!, 'Game leader');
     await expectMemberHasRole(page, guildCreator1.handle!, 'Game leader');
   });
@@ -45,7 +45,7 @@ test.describe('Guild1 – Admin role assignment', () => {
     await expectMemberHasRole(page, player1.handle!, 'Philosopher');
   });
 
-  test('Guild admin removes Researcher and adds Critic for player2', async ({ page }) => {
+  test('Guild admin adds Critic for player2', async ({ page }) => {
     await addRoleToMember(page, player2.handle!, 'Critic');
     await expectMemberHasRole(page, player2.handle!, 'Critic');    
   });
@@ -54,7 +54,7 @@ test.describe('Guild1 – Admin role assignment', () => {
     await expectMemberHasRole(page, player3.handle!, 'Researcher');
   });
 
-  test('Guild admin removes Researcher and adds Scribe for player4', async ({ page }) => {
+  test('Guild admin adds Scribe for player4', async ({ page }) => {
     await addRoleToMember(page, player4.handle!, 'Scribe');
     await expectMemberHasRole(page, player4.handle!, 'Scribe');
   });

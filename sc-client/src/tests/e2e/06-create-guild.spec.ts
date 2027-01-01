@@ -28,15 +28,15 @@ test.describe('Guild creator Permission Flow', () => {
       locator('[data-test="guild-title-input"]')
       .fill(guild1.name!);
     await page
-      .locator('[data-test="guild-description-editor"] .q-editor__content')
+      .locator('[data-test="guild-description-editor"] [contenteditable="true"]')
       .fill(guild1.name!);
 
     await page
-      .locator('[data-test="guild-description-editor"] .q-editor__content')
+      .locator('[data-test="guild-description-editor"] [contenteditable="true"]')
       .fill(guild1.description!);
 
     await page.click('[data-test="default-role-selector"]');
-      const menu = page.locator('[id^="q-portal--menu"] .q-menu');
+      const menu = page.getByRole('listbox');
     await expect(menu).toBeVisible();
 
     await menu.getByRole('option', { name: 'Researcher' }).click();
@@ -69,15 +69,15 @@ test.describe('Guild creator Permission Flow', () => {
       locator('[data-test="guild-title-input"]')
       .fill(guild2.name!);
     await page
-      .locator('[data-test="guild-description-editor"] .q-editor__content')
+      .locator('[data-test="guild-description-editor"] [contenteditable="true"]')
       .fill(guild2.name!);
 
     await page
-      .locator('[data-test="guild-description-editor"] .q-editor__content')
+      .locator('[data-test="guild-description-editor"] [contenteditable="true"]')
       .fill(guild2.description!);
 
     await page.click('[data-test="default-role-selector"]');
-      const menu = page.locator('[id^="q-portal--menu"] .q-menu');
+      const menu = page.getByRole('listbox');
     await expect(menu).toBeVisible();
 
     await menu.getByRole('option', { name: 'Researcher' }).click();
@@ -114,11 +114,11 @@ test.describe('Guild creation authorization', () => {
       .locator('[data-test="guild-title-input"]')
       .fill('Unauthorized Guild Attempt');
     await page
-      .locator('[data-test="guild-description-editor"] .q-editor__content')
+      .locator('[data-test="guild-description-editor"] [contenteditable="true"]')
       .fill('This guild should not be created.');
 
     await page.click('[data-test="default-role-selector"]');
-    const menu = page.locator('[id^="q-portal--menu"] .q-menu');
+    const menu = page.getByRole('listbox');
     await expect(menu).toBeVisible();
     await menu.getByRole('option', { name: 'Researcher' }).click();
 

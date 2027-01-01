@@ -5,12 +5,12 @@ import { Page, Locator, expect } from '@playwright/test';
  * --------------------------------------------------------- */
 
 export async function submitNodeByTitle(page: Page, title: string) {
-  const nodeHeader = page.locator('.q-tree__node-header').filter({ hasText: title });
-  await nodeHeader.locator('button:has(i.material-icons:text-is("edit"))').click();
+  const nodeHeader = page.locator('[data-node-id]').filter({ hasText: title });
+  await nodeHeader.getByRole('button', { name: 'Edit node' }).click();
   await page.waitForSelector('[data-test="update-node-btn"]');
 
   await page.click('[data-test="node-status-selector"]');
-  const statusMenu = page.locator('.q-menu').filter({ hasText: 'submitted' });
+  const statusMenu = page.getByRole('listbox').filter({ hasText: 'submitted' });
   await expect(statusMenu).toBeVisible();
   await statusMenu.getByRole('option', { name: 'submitted', exact: true }).click();
 
@@ -130,7 +130,7 @@ export async function setRoleForMember(
   await expect(control).toBeVisible();
   await control.click();
 
-  const menu = page.locator('.q-menu[role="listbox"]');
+  const menu = page.getByRole('listbox');
   await expect(menu).toBeVisible();
   await menu.getByRole('option', { name: roleName }).click();
 
@@ -147,7 +147,7 @@ export async function addRoleToMember(
   await expect(control).toBeVisible();
   await control.click();
 
-  const menu = page.locator('.q-menu[role="listbox"]');
+  const menu = page.getByRole('listbox');
   await expect(menu).toBeVisible();
   await menu.getByRole('option', { name: roleName }).click();
 }
@@ -170,7 +170,7 @@ export async function removeRoleFromMember(
 }
 
 /* ---------------------------------------------------------
- * Assertions (optional but recommended)
+ * Assertions
  * --------------------------------------------------------- */
 
 export async function expectMemberHasRole(
@@ -179,6 +179,9 @@ export async function expectMemberHasRole(
   roleName: string
 ) {
   const chips = getMemberRoleChipsByMember(page, handle);
+  await expect(
+    chips.filter({ has: page.getByText(roleName, { exact: true }) })
+  ).toHaveCount(1);
 }
 
 export async function expectMemberHasNoRole(
@@ -186,5 +189,11 @@ export async function expectMemberHasNoRole(
   handle: string,
   roleName: string
 ) {
+  // Without this, the check would pass before the member list has loaded
+  await expect(getMemberBlock(page, handle)).toBeVisible();
+
   const chips = getMemberRoleChipsByMember(page, handle);
+  await expect(
+    chips.filter({ has: page.getByText(roleName, { exact: true }) })
+  ).toHaveCount(0);
 }

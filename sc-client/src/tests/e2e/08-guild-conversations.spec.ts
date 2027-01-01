@@ -30,7 +30,7 @@ test.describe('Guild 1 conversation', () => {
       .fill(guildCreator1Conv.title);
 
     await page
-      .locator('[data-test="node-description-editor"] .q-editor__content')
+      .locator('[data-test="node-description-editor"] [contenteditable="true"]')
       .fill(guildCreator1Conv.conv!);
 
     // Confirm creation
@@ -43,14 +43,14 @@ test.describe('Guild 1 conversation', () => {
         .filter({ hasText: 'Channel created successfully' }),
     ).toBeVisible();
 
-    // Click the channel link that appears in the page (inPage = true)
-    await expect(
-      page.getByRole('link', { name: guildCreator1Conv.title }).first(),
-    ).toBeVisible();
-    await page
+    // Click the channel link in the page itself: the right drawer, which is
+    // closing at this point, contains a link with the same name.
+    const channelLink = page
+      .getByRole('main')
       .getByRole('link', { name: guildCreator1Conv.title })
-      .first()
-      .click();
+      .first();
+    await expect(channelLink).toBeVisible();
+    await channelLink.click();
 
     // Should navigate to new guild channel conversation
     await expect(page).toHaveURL(/\/guild\/\d+\/channel\/\d+$/);

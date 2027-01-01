@@ -19,7 +19,11 @@
             <q-icon name="email" tabindex="-1" />
           </template>
         </q-input>
-        <span class="text-negative text-caption" v-if="emailError">
+        <span
+          v-if="emailError"
+          role="alert"
+          class="text-negative text-caption"
+        >
           {{ emailError }}
         </span>
 
@@ -103,7 +107,11 @@
             />
           </template>
         </q-input>
-        <span class="text-negative text-caption" v-if="passwordError">
+        <span
+          v-if="passwordError"
+          role="alert"
+          class="text-negative text-caption"
+        >
           {{ passwordError }}
         </span>
 

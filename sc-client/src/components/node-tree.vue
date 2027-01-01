@@ -133,6 +133,7 @@
             v-if="canAddChild"
             flat
             icon="add"
+            aria-label="Add child node"
             @click.stop="addChildToNode(node.id)"
           />
           <read-status-counter-button

@@ -1,5 +1,11 @@
 <template>
-  <q-btn v-if="canEditComputed" flat icon="edit" @click="handleClick" />
+  <q-btn
+    v-if="canEditComputed"
+    flat
+    icon="edit"
+    aria-label="Edit node"
+    @click="handleClick"
+  />
 </template>
 
 <script setup lang="ts">

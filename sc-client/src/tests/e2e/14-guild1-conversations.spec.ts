@@ -43,23 +43,23 @@ async function addNodeToParent(
 ) {
   await page.goto('http://localhost:9090/quest/1');
 
-  const parentHeader = page.locator('.q-tree__node-header').filter({ hasText: parentTitle });
-  await parentHeader.locator('button:has(i.material-icons:text-is("add"))').click();
+  const parentHeader = page.locator('[data-node-id]').filter({ hasText: parentTitle });
+  await parentHeader.getByRole('button', { name: 'Add child node' }).click();
   await page.waitForSelector('[data-test="node-title-input"]');
 
   await page.locator('[data-test="node-title-input"]').fill(title);
   await page
-    .locator('[data-test="node-description-editor"] .q-editor__content')
+    .locator('[data-test="node-description-editor"] [contenteditable="true"]')
     .fill(conv);
 
   // 'question' appears in every type menu but never in a status menu
   await page.click('[data-test="node-type-selector"]');
-  const typeMenu = page.locator('.q-menu').filter({ hasText: 'question' });
+  const typeMenu = page.getByRole('listbox').filter({ hasText: 'question' });
   await expect(typeMenu).toBeVisible();
   await typeMenu.getByRole('option', { name: nodeType, exact: true }).click();
 
   await page.click('[data-test="node-status-selector"]');
-  const statusMenu = page.locator('.q-menu').filter({ hasText: 'guild_draft' });
+  const statusMenu = page.getByRole('listbox').filter({ hasText: 'guild_draft' });
   await expect(statusMenu).toBeVisible();
   await statusMenu.getByRole('option', { name: 'guild_draft', exact: true }).click();
 
