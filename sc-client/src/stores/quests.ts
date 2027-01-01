@@ -50,11 +50,11 @@ const clearBaseState: QuestsState = {
 };
 
 export const useQuestStore = defineStore('quest', {
-  state: () => ({
-    currentQuest: undefined as number | undefined,
+  state: (): QuestsState => ({
+    currentQuest: undefined,
     fullFetch: false,
-    quests: {} as QuestMap,
-    fullQuests: {} as { [key: number]: boolean },
+    quests: {},
+    fullQuests: {},
   }),
 
   getters: {

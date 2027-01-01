@@ -103,6 +103,7 @@ export class WSClient {
           // TODO
         } else {
           const node = await this.conversationStore.fetchConversationNode(id);
+          if (!node) break; // deleted since, or not visible to this user
           const rootid: number = Number(node.ancestry.split('.')[0]);
           if (
             node.meta == 'channel' ||

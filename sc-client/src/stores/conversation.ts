@@ -18,6 +18,7 @@ import { defineStore } from 'pinia';
 import { calc_threat_status, ThreatMap, ScoreMap } from '../scoring';
 import { base_scoring } from '../scoring/base_scoring';
 import { api } from '../boot/axios';
+import { useChannelStore } from './channel';
 import { useMemberStore } from './member';
 import { useBaseStore, filterKeys } from './baseStore';
 export function ibis_child_types(
@@ -299,7 +300,7 @@ export const useConversationStore = defineStore('conversation', {
         }
         if (node.meta == 'channel') {
           // maybe we came here through the websocket
-          this.addToState(node);
+          useChannelStore().receiveNode(node);
         } else {
           this.node = res.data[0]; // Are we sure about this?
           this.addToState(node);
@@ -556,13 +557,13 @@ export function makeTree(
     return [];
   }
   const elements = nodes.map(
-    (el) =>
+    (el): QTreeNode =>
       ({
         children: [],
         label: el.title,
         icon: 'img:' + ibis_node_icon(el.node_type, false),
         ...el,
-      }) as QTreeNode,
+      }),
   );
   const byId = Object.fromEntries(elements.map((el) => [el.id, el]));
   const roots: QTreeNode[] = [];

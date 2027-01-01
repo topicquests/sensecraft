@@ -115,4 +115,39 @@ test.describe('Guild 1 quest conversations', () => {
     await signInPage(player5, page);
     await addNodeToParent(page, player3Conv.title, player5Conv.title, player5Conv.conv, 'question');
   });
+
+  test('A reply being typed survives an incoming reply', async ({
+    page,
+    browser,
+  }) => {
+    const readerContext = await browser.newContext();
+    const reader = await readerContext.newPage();
+    try {
+      await signInPage(player1, reader);
+      await reader.goto('http://localhost:9090/quest/1');
+      await reader
+        .locator('[data-node-id]')
+        .filter({ hasText: player5Conv.title })
+        .getByRole('button', { name: 'Add child node' })
+        .click();
+      const readerTitle = reader.locator('[data-test="node-title-input"]');
+      await readerTitle.fill('Unfinished reply');
+
+      // player5's node has no replies yet: the tree redraws it entirely
+      await signInPage(guildCreator1, page);
+      await addNodeToParent(
+        page,
+        player5Conv.title,
+        'Incoming reply',
+        'Incoming reply',
+        'question',
+      );
+      await expect(
+        reader.locator('[data-node-id]').filter({ hasText: 'Incoming reply' }),
+      ).toBeVisible();
+      await expect(readerTitle).toHaveValue('Unfinished reply');
+    } finally {
+      await readerContext.close();
+    }
+  });
 });

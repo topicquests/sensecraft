@@ -165,45 +165,47 @@
           class="scrollable-div q-pt-md q-pb-md"
           v-html="prop.node.description"
         ></div>
-
-        <div
-          v-if="NodeTreeProps.editable && prop.node.id === editingNodeId"
-          class="floating-node-form"
-        >
-          <node-form
-            :ref="nodeFormRef(prop.node.id)"
-            v-if="NodeTreeProps.editable && prop.node.id == editingNodeId"
-            :nodeInput="newNode"
-            :allowAddChild="false"
-            :ibisTypes="selectedIbisTypes"
-            :editing="true"
-            :roles="roleStore.getRoles"
-            :allowChangeMeta="allowChangeMeta"
-            :pubFn="calcSpecificPubConstraints"
-            v-on:action="confirmEdit"
-            v-on:cancel="cancel"
-          />
-        </div>
-
-        <div
-          v-if="NodeTreeProps.editable && prop.node.id == addingChildToNodeId"
-          class="floating-node-form"
-        >
-          <node-form
-            :ref="nodeFormRef(prop.node.id)"
-            :nodeInput="newNode"
-            :allowAddChild="false"
-            :ibisTypes="childIbisTypes"
-            :editing="true"
-            :roles="roleStore.getRoles"
-            :allowChangeMeta="allowChangeMeta"
-            :pubFn="calcSpecificPubConstraints"
-            @action="confirmAddChild"
-            @cancel="cancel"
-          />
-        </div>
       </template>
     </q-tree>
+
+    <!-- Outside of the tree, which re-creates its content when nodes arrive:
+         the user would lose what they are typing. -->
+    <div
+      v-if="NodeTreeProps.editable && editingNodeId"
+      class="floating-node-form"
+    >
+      <node-form
+        :ref="nodeFormRef(editingNodeId)"
+        :key="editingNodeId"
+        :nodeInput="newNode"
+        :allowAddChild="false"
+        :ibisTypes="selectedIbisTypes"
+        :editing="true"
+        :roles="roleStore.getRoles"
+        :allowChangeMeta="allowChangeMeta"
+        :pubFn="calcSpecificPubConstraints"
+        @action="confirmEdit"
+        @cancel="cancel"
+      />
+    </div>
+    <div
+      v-if="NodeTreeProps.editable && addingChildToNodeId"
+      class="floating-node-form"
+    >
+      <node-form
+        :ref="nodeFormRef(addingChildToNodeId)"
+        :key="addingChildToNodeId"
+        :nodeInput="newNode"
+        :allowAddChild="false"
+        :ibisTypes="childIbisTypes"
+        :editing="true"
+        :roles="roleStore.getRoles"
+        :allowChangeMeta="allowChangeMeta"
+        :pubFn="calcSpecificPubConstraints"
+        @action="confirmAddChild"
+        @cancel="cancel"
+      />
+    </div>
   </div>
 </template>
 
@@ -442,7 +444,10 @@ watch(selectedNodeId, (newVal) => {
 });
 
 watch(
-  () => conversationStore.conversation,
+  () =>
+    NodeTreeProps.channelId
+      ? channelStore.getChannelConversation(NodeTreeProps.channelId)
+      : conversationStore.conversation,
   () => {
     nodesTree.value = getNodesTree() ?? [];
   },

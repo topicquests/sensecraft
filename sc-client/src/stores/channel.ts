@@ -209,6 +209,22 @@ export const useChannelStore = defineStore('channel', {
         this.currentChannel = channel_id;
       }
     },
+    // A node changed by anyone, as opposed to addToState, which is for the
+    // user's own changes and makes the node's channel the current one.
+    receiveNode(node: ConversationNode) {
+      const channel_id = Number.parseInt(node.ancestry.split('.')[0]);
+      if (!node.parent_id) {
+        this.channels = { ...this.channels, [channel_id]: node };
+      }
+      // Channels that are not loaded yet will be fetched when opened
+      const channel = this.channelData[channel_id];
+      if (channel) {
+        this.channelData = {
+          ...this.channelData,
+          [channel_id]: { ...channel, [node.id]: node },
+        };
+      }
+    },
 
     async fetchChannels(guild_id: number) {
       const params = {
