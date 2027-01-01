@@ -562,7 +562,7 @@ export function makeTree(
         label: el.title,
         icon: 'img:' + ibis_node_icon(el.node_type, false),
         ...el,
-      }),
+      }) as QTreeNode,
   );
   const byId = Object.fromEntries(elements.map((el) => [el.id, el]));
   const roots: QTreeNode[] = [];
