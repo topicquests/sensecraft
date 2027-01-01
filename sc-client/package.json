@@ -18,8 +18,8 @@
     "test:cucumber": "cucumber-js --import ./tsx-register.js src/tests/stepDefinitions/**/*.ts",
     "test:unit": "vitest",
     "test:unit:ci": "vitest run",
-    "test:playwright": "playwright install && playwright test --config src/playwright.config.ts -j1",
-    "test:playwright:ui": "playwright install && playwright test --config src/playwright.config.ts --ui -j1",
+    "test:playwright": "playwright install chromium && playwright test --config src/playwright.config.ts -j1",
+    "test:playwright:ui": "playwright install chromium && playwright test --config src/playwright.config.ts --ui -j1",
     "test:playwright:full": "bash scripts/run-playwright-full.sh",
     "test:playwright:full:ui": "bash scripts/run-playwright-full.sh --ui",
     "test:e2e:ordered": "tsx scripts/generate-e2e-command.ts"

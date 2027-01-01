@@ -24,5 +24,5 @@ npm run --prefix ../server test_playwright &
 
 # The launcher opens this port once the backend is ready
 wait-on tcp:127.0.0.1:3099 -t 60000
-playwright install
+playwright install chromium
 playwright test --config src/playwright.config.ts -j1 "$@"

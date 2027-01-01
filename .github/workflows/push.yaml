@@ -58,11 +58,16 @@ jobs:
         run: |
           npm run prepare
           npm run test:unit
-      - name: Run integration unit tests
+      - name: Run Playwright tests
         working-directory: ./sc-client
+        timeout-minutes: 15
+        env:
+          # The test backend recreates its database as the postgres user
+          PGHOST: localhost
+          PGPASSWORD: postgres
         run: |
-          npx playwright install --with-deps
-          npm run test:playwright
+          npx playwright install --with-deps chromium
+          npm run test:playwright:full
       # - name: Run scoring tests
       #   working-directory: ./sc-client
       #   run: npm run test:scoring

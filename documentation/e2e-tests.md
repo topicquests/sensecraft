@@ -33,7 +33,7 @@ In UI mode, the reset only runs if you enable the `setup` project in the filters
 
 **`test:playwright`**
 ```
-playwright install && playwright test --config src/playwright.config.ts -j1
+playwright install chromium && playwright test --config src/playwright.config.ts -j1
 ```
 - Installs browser binaries if missing
 - Runs all tests sequentially (`-j1` = 1 worker, required because tests share database state)
@@ -45,7 +45,7 @@ playwright install && playwright test --config src/playwright.config.ts -j1
 npm run --prefix ../server build &&
 npm run --prefix ../server test_playwright &
 wait-on tcp:127.0.0.1:3099 -t 60000 &&
-playwright install &&
+playwright install chromium &&
 playwright test --config src/playwright.config.ts -j1
 ```
 - Builds the server
