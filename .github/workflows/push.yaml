@@ -10,6 +10,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    env:
+      # The test backend recreates its database as the postgres user
+      PGHOST: localhost
+      PGPASSWORD: postgres
     steps:
       - uses: actions/checkout@v7
       - name: Use Node.js v22.24.0
@@ -21,16 +25,10 @@ jobs:
         with:
           postgres_image_tag: 18.7-alpine-jwt
           postgres_image_name: conversence/postgres
-      - name: Set up Go
-        uses: actions/setup-go@v7
-        with:
-          go-version: '1.27' # Meets the requirement of the crypto library
       - name: Install client components
         run: |
           sudo apt update
           sudo apt install -y postgresql-client
-          go install github.com/mailhog/MailHog@latest
-          echo "$(go env GOPATH)/bin" >> $GITHUB_PATH
       - name: Initialize test DB
         working-directory: ./server
         run: python ./scripts/initial_setup.py -u postgres -p postgres --no-create-development --no-create-production --app_name sensecraft
@@ -40,6 +38,12 @@ jobs:
           tar -Jxf postgrest-v18.0-linux-static-x86-64.tar.xz
           rm postgrest-v18.0-linux-static-x86-64.tar.xz
           sudo mv postgrest /usr/bin/
+      - name: install mailhog
+        run: |
+          wget -q https://github.com/mailhog/MailHog/releases/download/v1.0.1/MailHog_linux_amd64
+          echo "e2ed634ded49929f089b20045581955ed217672078fd86082dd7a6c67c5d09c7  MailHog_linux_amd64" | sha256sum --check
+          sudo install MailHog_linux_amd64 /usr/bin/MailHog
+          rm MailHog_linux_amd64
       - name: Install server dependencies
         working-directory: ./server
         run: npm ci
@@ -61,13 +65,17 @@ jobs:
       - name: Run Playwright tests
         working-directory: ./sc-client
         timeout-minutes: 15
-        env:
-          # The test backend recreates its database as the postgres user
-          PGHOST: localhost
-          PGPASSWORD: postgres
         run: |
           npx playwright install --with-deps chromium
           npm run test:playwright:full
+      - name: Upload Playwright screenshots and page snapshots
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-test-results
+          path: sc-client/test-results/
+          if-no-files-found: ignore
+          retention-days: 14
       # - name: Run scoring tests
       #   working-directory: ./sc-client
       #   run: npm run test:scoring
