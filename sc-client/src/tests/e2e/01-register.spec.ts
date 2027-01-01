@@ -136,6 +136,8 @@ test.describe('User registration page', () => {
     await submit(page);
 
     await expect(notificationWithText(page, /missing name/i)).toBeVisible();
+    // The specific message should not be doubled by the generic one
+    await expect(page.getByRole('alert')).toHaveCount(1);
   });
 
   test('shows error notification for missing handle', async ({ page }) => {
@@ -150,6 +152,8 @@ test.describe('User registration page', () => {
     await submit(page);
 
     await expect(notificationWithText(page, /missing handle/i)).toBeVisible();
+    // The specific message should not be doubled by the generic one
+    await expect(page.getByRole('alert')).toHaveCount(1);
   });
 
   test('shows validation error for missing password', async ({ page }) => {

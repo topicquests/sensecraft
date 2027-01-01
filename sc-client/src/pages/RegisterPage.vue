@@ -38,32 +38,23 @@ import registrationForm, {
 const memberStore = useMemberStore();
 const router = useRouter();
 
-// Validation
-function validate(formData: FormData) {
-  if (!formData.email) {
-    throwError('Missing Email');
-  }
-  if (!formData.handle) {
-    throwError('Missing Handle');
-  }
-  if (!formData.name) {
-    throwError('Missing Name field');
-  }
-  if (!formData.password) {
-    throwError('Missing Password');
-  }
-}
-
-function throwError(msg: string) {
-  Notify.create({ type: 'negative', message: msg, color: 'negative' });
-  throw new Error(`Validation error: ${msg}`);
+// Validation: returns the first problem found, if any
+function validationError(formData: FormData): string | undefined {
+  if (!formData.email) return 'Missing Email';
+  if (!formData.handle) return 'Missing Handle';
+  if (!formData.name) return 'Missing Name field';
+  if (!formData.password) return 'Missing Password';
 }
 
 // Registration
 async function doRegister(formData: FormData) {
-  try {
-    validate(formData);
+  const problem = validationError(formData);
+  if (problem) {
+    Notify.create({ type: 'negative', message: problem, color: 'negative' });
+    return;
+  }
 
+  try {
     if (formData.email) {
       formData.email = formData.email.toLowerCase();
     }
