@@ -1,20 +1,28 @@
 #!/usr/bin/env bash
 set -e
 
-PROC_PATTERN='postgrest_test\.conf|dispatcher/main\.js test|mailhog_test_auth'
+LAUNCHER_PATTERN='test/test_backend\.ts'
+# In case the launcher was killed before it could stop these
+SERVICES_PATTERN='postgrest_test\.conf|dispatcher/main\.js test|mailhog_test_auth'
 
 cleanup_backend() {
-  pkill -f "$PROC_PATTERN" 2>/dev/null || true
+  # The launcher stops its services and cleans the database; let it finish
+  pkill -TERM -f "$LAUNCHER_PATTERN" 2>/dev/null || true
+  for _ in $(seq 30); do
+    pgrep -f "$LAUNCHER_PATTERN" >/dev/null || break
+    sleep 1
+  done
+  pkill -f "$SERVICES_PATTERN" 2>/dev/null || true
 }
 
 cleanup_backend
-sleep 1
 
 trap cleanup_backend EXIT INT TERM
 
 npm run --prefix ../server build
 npm run --prefix ../server test_playwright &
 
-wait-on tcp:localhost:3000 -t 60000
+# The launcher opens this port once the backend is ready
+wait-on tcp:127.0.0.1:3099 -t 60000
 playwright install
 playwright test --config src/playwright.config.ts -j1 "$@"

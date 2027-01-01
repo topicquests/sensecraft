@@ -1,51 +1,42 @@
+/**
+ * Runs the test backend until interrupted, for tests that live elsewhere.
+ *
+ *   tsx test/test_backend.ts           with an admin, quest and guild creator
+ *   tsx test/test_backend.ts --empty   without any member
+ *
+ * `POST http://127.0.0.1:3099/reset`, or SIGHUP, returns the database to its
+ * initial state. The former answers once this is done.
+ */
 import { execSync } from "node:child_process";
+import { createServer } from "node:http";
 import process from "node:process";
-import { axiosUtil, WaitingProc } from "./utils";
+import { TestBackend } from "./backend";
+import { axiosUtil } from "./utils";
 
-const processes: WaitingProc[] = [];
+const CONTROL_PORT = 3099;
 
-export const adminInfo = {
+const adminInfo = {
   name: "Admin",
   handle: "admin",
   password: "admin",
   email: "admin@example.com",
 };
 
-export const questCreatorInfo = {
+const questCreatorInfo = {
   name: "Quest Creator",
   handle: "questCreator",
   password: "password",
   email: "questcreator@example.com",
 };
 
-export const guildCreatorInfo = {
+const guildCreatorInfo = {
   name: "Guild Creator",
   handle: "guildCreator",
   password: "password",
   email: "guildcreator@example.com",
 };
 
-async function frontendSetup() {
-  execSync("./scripts/db_updater.py -d test init");
-  execSync("./scripts/db_updater.py -d test deploy");
-  processes.push(
-    new WaitingProc(
-      "postgrest",
-      ["postgrest_test.conf"],
-      "listening on",
-      false,
-      "SIGKILL",
-    ),
-  );
-  processes.push(new WaitingProc("node", ["dispatcher/main.js", "test"]));
-  processes.push(
-    new WaitingProc(
-      "MailHog",
-      ["-auth-file", "mailhog_test_auth"],
-      "Creating API v2",
-    ),
-  );
-  await Promise.all(processes.map((wp) => wp.ready()));
+async function addMembers() {
   await axiosUtil.call("create_member", adminInfo);
   // auto confirmed and admin because first member
   await axiosUtil.call("create_member", questCreatorInfo);
@@ -56,30 +47,74 @@ async function frontendSetup() {
   execSync(
     "python3 scripts/add_permissions.py -d test -c -u guildCreator -p createGuild",
   );
-  console.log("Ready");
 }
 
-async function frontendTeardown() {
-  await Promise.all(processes.map((wp) => wp.terminate()));
-  if (!process.env.NOREVERT) execSync("./scripts/db_updater.py -d test revert");
+const backend = new TestBackend(
+  process.argv.includes("--empty") ? undefined : addMembers,
+);
+
+// Start, resets and stop must not overlap
+let queue: Promise<void> = Promise.resolve();
+function enqueue(action: () => Promise<void>): Promise<void> {
+  const result = queue.then(action);
+  queue = result.catch(() => {});
+  return result;
 }
 
+const control = createServer((req, res) => {
+  if (req.method !== "POST" || req.url !== "/reset") {
+    res.writeHead(404).end();
+    return;
+  }
+  console.log("Resetting");
+  enqueue(() => backend.reset()).then(
+    () => {
+      console.log("Ready");
+      res.writeHead(204).end();
+    },
+    (error) => {
+      console.error(error);
+      res.writeHead(500).end(String(error));
+    },
+  );
+});
+
+let stopping = false;
+function shutdown(signal: string) {
+  // Ctrl-C can reach us twice: from the terminal, and through npm
+  if (stopping) return;
+  stopping = true;
+  console.log(signal);
+  control.close();
+  enqueue(() => backend.stop()).then(
+    () => {
+      console.log("done");
+      process.exit(0);
+    },
+    (error) => {
+      console.error(error);
+      process.exit(1);
+    },
+  );
+}
+process.on("SIGTERM", () => shutdown("SIGTERM"));
+process.on("SIGINT", () => shutdown("SIGINT"));
+
+// Used by client/features
 process.on("SIGHUP", () => {
   console.log("SIGHUP");
-  execSync("./scripts/db_updater.py -d test run_sql -f scripts/truncate.sql");
-  // TODO: Empty mailhog messages
+  enqueue(() => backend.reset()).catch((error) => console.error(error));
 });
 
-process.on("SIGTERM", async () => {
-  console.log("SIGTERM");
-  await frontendTeardown();
-  console.log("done");
-});
-
-process.on("SIGINT", async () => {
-  console.log("SIGINT");
-  await frontendTeardown();
-  console.log("done");
-});
-
-frontendSetup();
+enqueue(() => backend.start()).then(
+  () => {
+    if (stopping) return;
+    // Listening means that the backend is ready
+    control.listen(CONTROL_PORT, "127.0.0.1", () => console.log("Ready"));
+  },
+  async (error) => {
+    console.error(error);
+    await backend.stop().catch(() => {});
+    process.exit(1);
+  },
+);

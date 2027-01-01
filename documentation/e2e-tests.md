@@ -6,7 +6,19 @@ All commands are run from the `sc-client/` directory.
 
 ### Prerequisites
 
-The backend server must be running before executing tests. The `test:playwright:full` scripts handle this automatically; the `test:playwright` scripts assume the server is already up.
+The test backend must be running before executing tests. The `test:playwright:full` scripts handle this automatically; for the `test:playwright` scripts, start it with `npm run test_playwright` in `server/`. It can stay up between runs.
+
+### Resetting the database
+
+Each run starts with a `setup` step (`reset.setup.ts`) that returns the test database to its initial state and empties MailHog, so there is no need to restart the backend. It calls `POST http://127.0.0.1:3099/reset`, which only the test backend provides.
+
+Most tests need the data of the previous ones. To re-run a later file against the data of the last run, skip the reset:
+
+```
+npm run test:playwright -- 08-guild --no-deps
+```
+
+In UI mode, the reset only runs if you enable the `setup` project in the filters. Do so before running everything again.
 
 ### Scripts
 
@@ -32,14 +44,14 @@ playwright install && playwright test --config src/playwright.config.ts -j1
 ```
 npm run --prefix ../server build &&
 npm run --prefix ../server test_playwright &
-wait-on tcp:localhost:3000 -t 60000 &&
+wait-on tcp:127.0.0.1:3099 -t 60000 &&
 playwright install &&
 playwright test --config src/playwright.config.ts -j1
 ```
 - Builds the server
 - Starts the server's test environment in the background (PostgREST, auth, etc.)
-- Waits up to 60 seconds for port 3000 to become available
-- Then runs the tests
+- Waits up to 60 seconds for the backend to be ready
+- Runs the tests, then stops the backend
 
 ### Config (`src/playwright.config.ts`)
 
@@ -194,7 +206,7 @@ All test users, guilds, quests, and conversation content are defined in [`sc-cli
 ## Common Issues
 
 **Tests fail with "element not found" for a member on the admin page**
-The join-guild tests (07, 09) wait up to 5 seconds for the Join button before checking. If a player is missing from the guild admin page, re-run from a clean test database. The most common cause is a previous partial run where the player's join was skipped before the page fully loaded.
+The join-guild tests (07, 09) wait up to 5 seconds for the Join button before checking. If a player is missing from the guild admin page, re-run the whole suite. The most common cause is a previous partial run where the player's join was skipped before the page fully loaded.
 
 **`Node added successfuly` typo**
 The success notification contains a typo (`successfuly` with one `l`). The tests match this exact string intentionally.
@@ -203,4 +215,4 @@ The success notification contains a typo (`successfuly` with one `l`). The tests
 The `-j1` flag is mandatory. Tests share a single PostgreSQL test database and each test depends on state created by previous tests. Running tests in parallel will cause failures.
 
 **Strict mode violations on dropdowns**
-The type and status selectors use `.q-menu` filtered by unique text (`'question'` for type menus, `'guild_draft'` for status menus) to avoid matching multiple simultaneously-open Quasar dropdown menus during CSS transitions.
+The type and status selectors use the `listbox` role, filtered by unique text (`'question'` for type menus, `'guild_draft'` for status menus) to avoid matching multiple simultaneously-open Quasar dropdown menus during CSS transitions.

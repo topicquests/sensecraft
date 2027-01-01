@@ -31,7 +31,7 @@
     "dev": "(postgrest postgrest_development.conf &) && sleep 3 && node dispatcher/main.js",
     "test_db": "(postgrest postgrest_test.conf &) && sleep 3 && node dispatcher/main.js",
     "test_backend": "tsx test/test_backend.ts",
-    "test_playwright": "tsx test/test_backend_playwright.ts",
+    "test_playwright": "tsx test/test_backend.ts --empty",
     "test": "npm run lint && npm run mocha",
     "lint": "eslint test/. --fix",
     "mocha_standalone": "mocha test/*.test.ts --recursive --exit",

@@ -43,8 +43,12 @@ export class WaitingProc {
   async ready(): Promise<void> {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let resolve: (v: any) => void;
-    const ready = new Promise<void>((rs) => {
+    const ready = new Promise<void>((rs, reject) => {
       resolve = rs;
+      this.proc.once("error", reject);
+      this.proc.once("exit", (code, signal) =>
+        reject(new Error(`${this.procname} exited early: ${code ?? signal}`)),
+      );
     });
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const wakeup = (data: any) => {
@@ -61,8 +65,15 @@ export class WaitingProc {
   send_signal(sig: NodeJS.Signals) {
     this.proc.kill(sig);
   }
-  terminate() {
+  /** Resolves once the process is gone, and its database connections with it */
+  async terminate(): Promise<void> {
+    const { proc } = this;
+    if (!proc.pid || proc.exitCode !== null || proc.signalCode !== null) return;
+    const exited = new Promise<void>((resolve) =>
+      proc.once("exit", () => resolve()),
+    );
     this.send_signal(this.signal);
+    await exited;
   }
 }
 
