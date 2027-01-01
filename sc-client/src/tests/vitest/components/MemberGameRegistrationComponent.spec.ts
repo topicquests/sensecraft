@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { mockGuild, mockMember, mockQuest, mockRole } from '../../utilities/StoreMocks';
 import { createTestingPinia } from '@pinia/testing';
-import { useRoleStore } from 'src/stores/role';
+import { useRoleStore } from '@/stores/role';
 
 installQuasarPlugin();
 

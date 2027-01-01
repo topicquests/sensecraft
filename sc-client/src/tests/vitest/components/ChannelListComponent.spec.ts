@@ -13,7 +13,7 @@ import {
 installQuasarPlugin();
 
 // Mock getWSClient to return a mocked object with setDefaultGuild
-vi.mock('src/wsclient', () => ({
+vi.mock('@/wsclient', () => ({
   getWSClient: vi.fn(() => ({
     setDefaultGuild: vi.fn(),
   })),

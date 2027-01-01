@@ -245,7 +245,9 @@ export const useMembersStore = defineStore('members', {
         data,
       );
       if (res.status == 200) {
-        this.members = Object.assign({}, this.members, res.data[0]);
+        // Keep the roles, which are not part of the response
+        const member = { ...this.members[params.id], ...res.data[0] };
+        this.members = { ...this.members, [params.id]: member };
       }
     },
 

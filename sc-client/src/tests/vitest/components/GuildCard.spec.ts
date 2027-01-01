@@ -7,7 +7,7 @@ import { installQuasarPlugin } from '@quasar/quasar-app-extension-testing-unit-v
 installQuasarPlugin({
   components: { QBtn },
 });
-vi.mock('src/stores/guilds', () => ({
+vi.mock('@/stores/guilds', () => ({
   useGuildStore: () => ({
     currentGuild: {
       id: 1,

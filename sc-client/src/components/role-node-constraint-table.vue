@@ -30,8 +30,8 @@
 
 <script setup lang="ts">
 import { QTableProps } from 'quasar';
-import { useRoleStore } from 'src/stores/role';
-import { Role, RoleNodeConstraint } from 'src/types';
+import { useRoleStore } from '@/stores/role';
+import { Role, RoleNodeConstraint } from '@/types';
 
 const roleStore = useRoleStore();
 

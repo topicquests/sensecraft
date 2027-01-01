@@ -49,9 +49,9 @@ import scoreboard from '../components/score-board.vue';
 import member from '../components/member-handle.vue';
 import { useRoleStore } from '../stores/role';
 import { Role, RoleNodeConstraint } from '../types';
-import roleCard from 'src/components/role-card.vue';
-import roleNodeConstraintCard from 'src/components/role-node-constraint-card.vue';
-import roleNodeConstraintTable from 'src/components/role-node-constraint-table.vue';
+import roleCard from '@/components/role-card.vue';
+import roleNodeConstraintCard from '@/components/role-node-constraint-card.vue';
+import roleNodeConstraintTable from '@/components/role-node-constraint-table.vue';
 import { useRoute } from 'vue-router';
 import { useQuasar } from 'quasar';
 

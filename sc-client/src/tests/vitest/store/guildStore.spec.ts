@@ -1,7 +1,7 @@
 import AxiosMockAdapter from 'axios-mock-adapter';
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
-import { useGuildStore } from 'src/stores/guilds';
-import { api } from 'src/boot/axios';
+import { useGuildStore } from '@/stores/guilds';
+import { api } from '@/boot/axios';
 import {
   mockGuild,
   mockGuildMembership,
@@ -10,27 +10,27 @@ import {
   mockQuest,
 } from '../../utilities/StoreMocks';
 import { setActivePinia, createPinia } from 'pinia';
-import { useMemberStore } from 'src/stores/member';
-import { useMembersStore } from 'src/stores/members';
-import { GuildMemberAvailableRole } from 'src/types';
+import { useMemberStore } from '@/stores/member';
+import { useMembersStore } from '@/stores/members';
+import { GuildMemberAvailableRole } from '@/types';
 
 let guildStore: ReturnType<typeof useGuildStore>;
 let memberStore: ReturnType<typeof useMemberStore>;
 let membersStore: ReturnType<typeof useMembersStore>;
 const mockAxios = new AxiosMockAdapter(api, { delayResponse: 0 });
 
-vi.mock('src/stores/member', () => ({
+vi.mock('@/stores/member', () => ({
   useMemberStore: () => ({
     getUserId: 1,
     member: mockMember,
   }),
 }));
-vi.mock('src/stores/members', () => ({
+vi.mock('@/stores/members', () => ({
   useMembersStore: () => ({
     members: { [mockMember.id]: mockMember },
   }),
 }));
-vi.mock('src/stores/quests', () => ({
+vi.mock('@/stores/quests', () => ({
   useQuestStore: () => ({
     currentQuest: mockQuest,
     quests: mockQuest,

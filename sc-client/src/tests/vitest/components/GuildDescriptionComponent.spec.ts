@@ -5,7 +5,7 @@ import { createTestingPinia } from '@pinia/testing';
 import { useGuildStore } from '../../../stores/guilds';
 import { mockGuild, mockMember } from '../../utilities/StoreMocks';
 import { installQuasarPlugin } from '@quasar/quasar-app-extension-testing-unit-vitest';
-import { useMemberStore } from 'src/stores/member';
+import { useMemberStore } from '@/stores/member';
 
 installQuasarPlugin();
 describe('GuildDescriptionComponent', () => {

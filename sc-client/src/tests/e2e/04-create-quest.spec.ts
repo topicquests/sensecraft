@@ -32,7 +32,7 @@ test.describe('Quest creator Permission Flow', () => {
       .locator('[data-test="quest-title-input"]')
       .fill(mockQuest.name!);
     await page
-      .locator('[data-test="description-editor"] [contenteditable="true"]')
+      .locator('[data-test="description-editor"]')
       .fill(mockQuest.description!);
     await page
       .locator('[data-test="start-input"]')
@@ -76,7 +76,7 @@ test.describe('Quest creation authorization', () => {
       .locator('[data-test="quest-title-input"]')
       .fill('Unauthorized Quest Attempt');
     await page
-      .locator('[data-test="description-editor"] [contenteditable="true"]')
+      .locator('[data-test="description-editor"]')
       .fill('This quest should not be created.');
     await page
       .locator('[data-test="start-input"]')

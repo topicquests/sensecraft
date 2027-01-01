@@ -1,6 +1,6 @@
 import { installQuasarPlugin } from '@quasar/quasar-app-extension-testing-unit-vitest';
 import { describe, expect, it } from 'vitest';
-import nodeTreeComponent from 'src/components/node-tree.vue';
+import nodeTreeComponent from '@/components/node-tree.vue';
 import { mockGuild, mockMember, mockNode, mockQuest } from '../../utilities/StoreMocks';
 import { flushPromises, mount } from '@vue/test-utils';
 import { createTestingPinia } from '@pinia/testing';

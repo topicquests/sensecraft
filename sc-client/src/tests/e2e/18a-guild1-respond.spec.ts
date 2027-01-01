@@ -47,7 +47,7 @@ async function addNodeToParent(
 
   await page.locator('[data-test="node-title-input"]').fill(title);
   await page
-    .locator('[data-test="node-description-editor"] [contenteditable="true"]')
+    .locator('[data-test="node-description-editor"]')
     .fill(conv);
 
   // 'question' appears in every type menu but never in a status menu

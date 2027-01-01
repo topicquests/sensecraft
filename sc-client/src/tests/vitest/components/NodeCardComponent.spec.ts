@@ -1,7 +1,7 @@
 import { createTestingPinia } from '@pinia/testing';
 import { installQuasarPlugin } from '@quasar/quasar-app-extension-testing-unit-vitest';
 import { mount } from '@vue/test-utils';
-import nodeCardComponent from 'src/components/node-card.vue';
+import nodeCardComponent from '@/components/node-card.vue';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { mockNode } from '../../utilities/StoreMocks';
 

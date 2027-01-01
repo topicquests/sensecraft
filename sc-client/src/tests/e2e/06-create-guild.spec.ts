@@ -28,11 +28,11 @@ test.describe('Guild creator Permission Flow', () => {
       locator('[data-test="guild-title-input"]')
       .fill(guild1.name!);
     await page
-      .locator('[data-test="guild-description-editor"] [contenteditable="true"]')
+      .locator('[data-test="guild-description-editor"]')
       .fill(guild1.name!);
 
     await page
-      .locator('[data-test="guild-description-editor"] [contenteditable="true"]')
+      .locator('[data-test="guild-description-editor"]')
       .fill(guild1.description!);
 
     await page.click('[data-test="default-role-selector"]');
@@ -42,7 +42,7 @@ test.describe('Guild creator Permission Flow', () => {
     await menu.getByRole('option', { name: 'Researcher' }).click();
     await expect(
       page.locator('[data-test="default-role-selector"]')
-    ).toContainText('Researcher');
+    ).toHaveValue('Researcher');
 
     
     await page.locator('[data-test="guild-handle"]')
@@ -69,11 +69,11 @@ test.describe('Guild creator Permission Flow', () => {
       locator('[data-test="guild-title-input"]')
       .fill(guild2.name!);
     await page
-      .locator('[data-test="guild-description-editor"] [contenteditable="true"]')
+      .locator('[data-test="guild-description-editor"]')
       .fill(guild2.name!);
 
     await page
-      .locator('[data-test="guild-description-editor"] [contenteditable="true"]')
+      .locator('[data-test="guild-description-editor"]')
       .fill(guild2.description!);
 
     await page.click('[data-test="default-role-selector"]');
@@ -83,7 +83,7 @@ test.describe('Guild creator Permission Flow', () => {
     await menu.getByRole('option', { name: 'Researcher' }).click();
     await expect(
       page.locator('[data-test="default-role-selector"]')
-    ).toContainText('Researcher');
+    ).toHaveValue('Researcher');
 
     
     await page.locator('[data-test="guild-handle"]')
@@ -114,7 +114,7 @@ test.describe('Guild creation authorization', () => {
       .locator('[data-test="guild-title-input"]')
       .fill('Unauthorized Guild Attempt');
     await page
-      .locator('[data-test="guild-description-editor"] [contenteditable="true"]')
+      .locator('[data-test="guild-description-editor"]')
       .fill('This guild should not be created.');
 
     await page.click('[data-test="default-role-selector"]');

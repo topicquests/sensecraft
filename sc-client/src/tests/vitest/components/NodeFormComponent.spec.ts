@@ -1,7 +1,7 @@
 // src/components/__tests__/NodeCard.spec.ts
 import { mount } from '@vue/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import NodeFormComponent from 'src/components/node-form.vue';
+import NodeFormComponent from '@/components/node-form.vue';
 import { mockNode, mockRole } from '../../utilities/StoreMocks';
 import { ibis_node_type_type } from '../../../enums';
 import { installQuasarPlugin } from '@quasar/quasar-app-extension-testing-unit-vitest';

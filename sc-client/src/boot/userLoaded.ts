@@ -1,4 +1,4 @@
-import { boot } from 'quasar/wrappers';
+import { defineBoot } from '#q-app';
 import { useMemberStore } from '../stores/member';
 import { useConversationStore } from '../stores/conversation';
 import { useQuestStore } from '../stores/quests';
@@ -43,7 +43,7 @@ export function resetIfMemberChanged(member_id: number | undefined): void {
   }
 }
 
-export default boot(async ({ app }) => {
+export default defineBoot(async ({ app }) => {
   let userLoadedResolve: ((member: Member | null) => void) | null = null;
 
   app.config.globalProperties.$userLoaded = new Promise<Member | null>(

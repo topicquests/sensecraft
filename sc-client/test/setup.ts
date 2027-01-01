@@ -67,6 +67,13 @@ const router = createRouter({
 const pinia = createPinia();
 setActivePinia(pinia);
 
+// Quasar needs this, and jsdom does not provide it
+global.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
+
 // Define global environment variables
 global.server_url = process.env.SERVER_URL || 'http://localhost:3000';
 

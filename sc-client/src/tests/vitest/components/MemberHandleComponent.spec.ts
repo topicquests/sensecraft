@@ -1,6 +1,6 @@
 import { installQuasarPlugin } from '@quasar/quasar-app-extension-testing-unit-vitest';
 import { describe, expect, it } from 'vitest';
-import memberHandleComponent from 'src/components/member-handle.vue';
+import memberHandleComponent from '@/components/member-handle.vue';
 import { mount } from '@vue/test-utils';
 import { createTestingPinia } from '@pinia/testing';
 import { mockMember } from '../../utilities/StoreMocks';

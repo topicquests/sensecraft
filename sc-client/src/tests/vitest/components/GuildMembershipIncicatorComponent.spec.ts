@@ -1,5 +1,5 @@
 import { describe, expect, it, afterEach } from 'vitest';
-import guildsMembershipIndicatorComponent from 'src/components/guilds-membership-indicator.vue';
+import guildsMembershipIndicatorComponent from '@/components/guilds-membership-indicator.vue';
 import { mount } from '@vue/test-utils';
 import { createTestingPinia } from '@pinia/testing';
 import { mockGuild, mockGuildMembership, mockMember } from '../../utilities/StoreMocks';

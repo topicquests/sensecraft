@@ -3,8 +3,8 @@ import { installQuasarPlugin } from '@quasar/quasar-app-extension-testing-unit-v
 import { createTestingPinia } from '@pinia/testing';
 import { describe, it, expect, beforeEach } from 'vitest';
 import ActiveQuestComponent from '../../../components/active-quests.vue';
-import { useMemberStore } from 'src/stores/member';
-import { useGuildStore } from 'src/stores/guilds';
+import { useMemberStore } from '@/stores/member';
+import { useGuildStore } from '@/stores/guilds';
 
 installQuasarPlugin();
 

@@ -11,7 +11,7 @@
             <router-link
               v-if="quest_id"
               class="quest-link"
-              :to="{ name: 'quest_page', params: { questId: quest_id } }"
+              :to="{ name: 'quest_page', params: { quest_id } }"
             >
               >>>go to quest page
             </router-link>

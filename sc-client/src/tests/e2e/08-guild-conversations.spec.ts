@@ -30,7 +30,7 @@ test.describe('Guild 1 conversation', () => {
       .fill(guildCreator1Conv.title);
 
     await page
-      .locator('[data-test="node-description-editor"] [contenteditable="true"]')
+      .locator('[data-test="node-description-editor"]')
       .fill(guildCreator1Conv.conv!);
 
     // Confirm creation

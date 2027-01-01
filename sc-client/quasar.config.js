@@ -8,7 +8,7 @@
 // Configuration for your app
 // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js
 
-import { configure } from 'quasar/wrappers';
+import { defineConfig } from '#q-app';
 import { resolve } from 'path';
 
 if (process.env.WEBSOCKET_URL) {
@@ -20,7 +20,7 @@ if (process.env.WEBSOCKET_URL) {
 const server_url = process.env.SERVER_URL || 'http://localhost:3000';
 const ws_url = process.env.WEBSOCKET_URL || 'ws://localhost:4000';
 
-export default configure(function (/* ctx */) {
+export default defineConfig(function (/* ctx */) {
   return {
     eslint: {
       // fix: true,
