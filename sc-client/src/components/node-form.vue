@@ -209,7 +209,7 @@ const metaValue = computed<meta_state_type>({
 const selectedNodeType = computed({
   get: () => node.value.node_type,
   set: (val) => {
-    if (NodeFormProps.ibisTypes?.includes(val as ibis_node_type_type)) {
+    if (NodeFormProps.ibisTypes?.includes(val)) {
       node.value.node_type = val
     }
   },
@@ -235,7 +235,7 @@ const url = computed({
 const maxAllowedStatus = computed<publication_state_type>(() => {
   const questId = node.value.quest_id;
   const guildId = node.value.guild_id;
-  const nodeType = node.value.node_type as ibis_node_type_type;
+  const nodeType = node.value.node_type;
 
   if (questId) {
     return useQuestStore().getMaxPubStateForNodeType(questId, nodeType, guildId);

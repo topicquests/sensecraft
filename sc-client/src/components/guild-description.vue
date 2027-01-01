@@ -64,7 +64,7 @@ async function joinToGuild() {
     member_id: member.value?.id,
   });
   // Refresh guild data to get all members
-  await guildStore.fetchGuildsById(currentGuildId!, true);
+  await guildStore.fetchGuildsById(currentGuildId, true);
   // Fetch all member details for the guild
   await membersStore.ensureMembersOfGuild({ guildId: currentGuildId!, full: true });
   guildStore.setCurrentGuild(currentGuildId!);

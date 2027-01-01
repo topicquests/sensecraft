@@ -514,8 +514,8 @@ async function roleAdded(member_id: number, role_id: number) {
   if (!guild_id) return;
 
   availableRolesByMember.value[member_id] ??= [];
-  if (!availableRolesByMember.value[member_id]!.includes(role_id)) {
-    availableRolesByMember.value[member_id]!.push(role_id);
+  if (!availableRolesByMember.value[member_id].includes(role_id)) {
+    availableRolesByMember.value[member_id].push(role_id);
   }
 
   await guildStore.addGuildMemberAvailableRole({

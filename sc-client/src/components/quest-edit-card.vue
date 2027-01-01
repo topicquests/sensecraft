@@ -311,7 +311,7 @@ function updateStatus(value: quest_status_type) {
 }
 
 function doUpdateQuest() {
-  emit('doUpdateQuest', { ...quest.value } as Quest);
+  emit('doUpdateQuest', { ...quest.value });
 }
 </script>
 

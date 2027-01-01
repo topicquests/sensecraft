@@ -385,7 +385,7 @@ async function castingRoleRemoved(role_id: number) {
   const quest_id: number | undefined = questStore.currentQuest;
   if (member && member.value) {
     const member_id = member.value.id;
-    if (!member || !member.value?.id) {
+    if (!member.value || !member.value?.id) {
       return [];
     }
     if (member_id)

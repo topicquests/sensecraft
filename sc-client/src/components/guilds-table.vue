@@ -9,7 +9,7 @@
         style="text-align: left"
         row-key="id"
         :selection="selectable ? 'single' : 'none'"
-        :selected.sync="selectedGuild"
+        v-model:selected="selectedGuild"
         :selected-rows-label="() => ''"
         v-on:selection="selectionChanged"
       >

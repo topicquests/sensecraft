@@ -78,7 +78,7 @@
 <script setup lang="ts">
 import { Ref, ref } from 'vue';
 
-let isPwdSignIn = ref(true);
+const isPwdSignIn = ref(true);
 const mail: Ref<string> = ref('');
 const pass: Ref<string> = ref('');
 let email: string;

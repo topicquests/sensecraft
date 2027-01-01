@@ -32,7 +32,7 @@ const api = null;
 //TODO we may use another method for node ID
 //const uuidv4 = require('uuid/v4')
 const conversation = api.service('conversation');
-var router;
+let router;
 
 export default {
   // parentId required on new nodes
@@ -56,9 +56,9 @@ export default {
       // alert(this.label);
       // alert(this.details);
       // alert(this.type);
-      var mytype = this.type;
+      const mytype = this.type;
       //console.log('TopicEditDid', mytype)
-      var json = {};
+      const json = {};
       // json.nodeId = uuidv4()
       json.label = this.label;
       json.url = this.url;

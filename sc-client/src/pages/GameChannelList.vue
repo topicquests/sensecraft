@@ -131,7 +131,7 @@ onBeforeMount(async () => {
   if (typeof route.params.quest_id === 'string')
     questId.value = Number.parseInt(route.params.quest_id);
   guildStore.setCurrentGuild(guildId.value!);
-  questStore.setCurrentQuest(questId.value!);
+  questStore.setCurrentQuest(questId.value);
   await Promise.all([
     guildStore.ensureGuild(guildId.value!),
     questStore.ensureQuest({ quest_id: questId.value! }),

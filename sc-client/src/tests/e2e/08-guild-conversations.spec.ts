@@ -31,7 +31,7 @@ test.describe('Guild 1 conversation', () => {
 
     await page
       .locator('[data-test="node-description-editor"]')
-      .fill(guildCreator1Conv.conv!);
+      .fill(guildCreator1Conv.conv);
 
     // Confirm creation
     await page.click('[data-test="add-node-btn"]');
