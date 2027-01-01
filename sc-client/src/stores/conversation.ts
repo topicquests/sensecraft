@@ -515,6 +515,8 @@ export function ibis_node_icon(
         return '/icons/ibis/reference_sm.png';
       case ibis_node_type_enum.quest:
         return '/icons/ibis/challenge_sm.png';
+      case ibis_node_type_enum.channel:
+        return '/icons/ibis/channel.svg';
     }
   } else {
     switch (node_type) {
@@ -532,6 +534,8 @@ export function ibis_node_icon(
         return '/icons/ibis/reference.png';
       case ibis_node_type_enum.quest:
         return '/icons/ibis/challenge.png';
+      case ibis_node_type_enum.channel:
+        return '/icons/ibis/channel.svg';
     }
   }
   return '';
