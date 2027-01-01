@@ -2,7 +2,6 @@ import { defineStore, Store } from 'pinia';
 import {
   registration_status_enum,
   permission_enum,
-  ibis_node_type_enum,
 } from '../enums';
 import {
   Guild,
@@ -12,7 +11,6 @@ import {
   Casting,
   CastingRole,
   KeyArray,
-  Role,
 } from '../types';
 import { useMemberStore } from './member';
 import { useMembersStore } from './members';
@@ -54,7 +52,6 @@ export const useBaseStore = defineStore('base', {
         permission: permission_enum,
         guildN?: number | Guild,
         questN?: number | Quest,
-        nodeType?: ibis_node_type_enum,
       ): boolean => {
         const memberStore = useMemberStore();
         const guildStore = useGuildStore();
@@ -128,16 +125,6 @@ export const useBaseStore = defineStore('base', {
           for (const role of roles) {
             if (role?.permissions?.includes(permission)) {
               return true;
-            }
-
-            if (nodeType) {
-              const rnc: Partial<Role> = (
-                role?.role_node_constraint || []
-              ).find((rnc) => rnc.node_type === nodeType);
-
-              if (rnc?.permissions?.includes(permission)) {
-                return true;
-              }
             }
           }
         }

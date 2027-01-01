@@ -138,7 +138,7 @@ export const useConversationStore = defineStore('conversation', {
       depthFirst(
         makeTree(Object.values(state.conversation || state.neighbourhood))[0],
       ),
-    getThreatMap() {
+    getThreatMap(): ThreatMap | undefined {
       const tree = this.getConversationTree;
       if (tree && tree.length > 0) {
         const threatMap: ThreatMap = {};
@@ -155,17 +155,17 @@ export const useConversationStore = defineStore('conversation', {
       }
       return;
     },
-    getScoreMap() {
+    getScoreMap(): ScoreMap | undefined {
       const tree = this.getConversationTree;
       if (tree && tree.length > 0) {
-        const threatMap = this.getThreatMap;
+        const threatMap = this.getThreatMap!;
         return base_scoring(tree[0], threatMap);
       }
     },
     getPrivateScoreMap(): ScoreMap | undefined {
       const tree = this.getPrivateConversationTree;
       if (tree && tree.length > 0) {
-        const threatMap = this.getPrivateThreatMap;
+        const threatMap = this.getPrivateThreatMap!;
         return base_scoring(tree[0], threatMap);
       }
     },
@@ -173,7 +173,8 @@ export const useConversationStore = defineStore('conversation', {
       const scoreMap = this.getScoreMap || {};
       const guildScoreMap: ScoreMap = {};
       Object.keys(scoreMap).forEach((key) => {
-        const { guild_id } = this.conversation[key];
+        const { guild_id } = this.conversation[Number(key)];
+        if (guild_id === undefined) return;
         guildScoreMap[guild_id] =
           (guildScoreMap[guild_id] || 0) + scoreMap[key];
       });
@@ -183,7 +184,8 @@ export const useConversationStore = defineStore('conversation', {
       const scoreMap = this.getPrivateScoreMap || {};
       const guildScoreMap: ScoreMap = {};
       Object.keys(scoreMap).forEach((key) => {
-        const { guild_id } = this.conversation[key];
+        const { guild_id } = this.conversation[Number(key)];
+        if (guild_id === undefined) return;
         guildScoreMap[guild_id] =
           (guildScoreMap[guild_id] || 0) + scoreMap[key];
       });
@@ -192,7 +194,7 @@ export const useConversationStore = defineStore('conversation', {
     getNode: (state: ConversationState) => state.node,
     getChildrenOf:
       (state: ConversationState) =>
-      (node_id: number): Partial<QTreeNode[] | undefined> => {
+      (node_id: number): QTreeNode[] => {
         return Object.values(state.conversation).filter(
           (n) => n.parent_id == node_id,
         );
@@ -212,7 +214,6 @@ export const useConversationStore = defineStore('conversation', {
               permission_enum.publishGameMove,
               node.guild_id,
               node.quest_id,
-              node.node_type as ibis_node_type_enum,
             ))
         )
       ) {
@@ -224,7 +225,6 @@ export const useConversationStore = defineStore('conversation', {
           permission_enum.editConversationNode,
           node.guild_id,
           node.quest_id,
-          node.node_type as ibis_node_type_enum,
         );
       }
       return false;
@@ -576,7 +576,7 @@ export function makeTree(
     const parent = el.parent_id ? byId[el.parent_id] : null;
     el.parent = parent;
     if (parent) {
-      parent.children.push(el);
+      (parent.children ??= []).push(el);
     } else {
       roots.push(el);
     }

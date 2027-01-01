@@ -14,7 +14,5 @@ const IbisButtonProps = defineProps<{
 const icon = computed(() =>
   ibis_node_icon(IbisButtonProps.node_type!, IbisButtonProps.small),
 );
-function icon_size() {
-  return IbisButtonProps.small ? '16px' : '32px';
-}
+const icon_size = computed(() => (IbisButtonProps.small ? 16 : 32));
 </script>

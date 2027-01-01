@@ -70,7 +70,7 @@ const isPwdConfirmed = ref(true);
 const confirm_password = ref<string>();
 const isPwdReset = ref(true);
 let token: string | undefined | LocationQueryValue = undefined;
-const memberId = computed((): number => memberStore.member!.id);
+const memberId = computed((): number => memberStore.member!.id!);
 const member = computed((): Partial<Member> => memberStore.member!);
 
 async function updatePassword() {

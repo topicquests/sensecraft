@@ -427,8 +427,8 @@ function calcPublicationConstraints(
 
   if ((node as ConversationNode).id) {
     const children_status = conversationStore
-      .getChildrenOf((node as ConversationNode).id)!
-      .map((n) => n!.status);
+      .getChildrenOf((node as ConversationNode).id)
+      .map((n) => n.status);
     if (children_status.length > 0) {
       children_status.sort(
         (a, b) =>
@@ -452,10 +452,10 @@ function getNode(nodeId: number): ConversationNode | null {
   return channelStore.getChannelNode(channelId.value, nodeId) ?? null;
 }
 function nodeFormRef(nodeId: string | number) {
-  return (el: Element | NodeFormInstance | null) => {
+  return (el: Element | ComponentPublicInstance | null) => {
     console.log('nodeFormRef called for nodeId', nodeId, el);
     if (el && typeof el === 'object' && '$' in el) {
-      nodeForms.value[`editForm_${nodeId}`] = el;
+      nodeForms.value[`editForm_${nodeId}`] = el as NodeFormInstance;
     } else {
       nodeForms.value[`editForm_${nodeId}`] = null;
     }

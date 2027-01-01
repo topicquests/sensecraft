@@ -65,7 +65,8 @@ const ready = ref(false);
 const role = computed(() => roleStore.getRoleById(role_id.value) || null);
 
 const newRoleNodeConstraint = ref(false);
-let newRoleNodeConstraintCard: Partial<RoleNodeConstraint> = {
+let newRoleNodeConstraintCard: RoleNodeConstraint = {
+  role_id: role_id.value, // set again when saving
   node_type: 'question',
   max_pub_state: 'published',
 };
@@ -91,7 +92,8 @@ async function updateCurrentRole(role: Partial<Role>) {
   }
 }
 
-async function deleteRoleById(role: Role) {
+async function deleteRoleById(role: Partial<Role>) {
+  if (role.id == null) return;
   try {
     await roleStore.deleteRole(role.id);
     await roleStore.fetchRoles();

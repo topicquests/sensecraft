@@ -167,7 +167,7 @@ export interface QTreeNode extends ConversationNode {
   label?: string;
   color?: string;
   icon?: string;
-  parent?: QTreeNode;
+  parent?: QTreeNode | null;
 }
 
 export interface ReadStatus {

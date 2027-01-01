@@ -16,6 +16,7 @@
     "build": "quasar build",
     "test:scoring": "cucumber-js -t @scoring",
     "test:cucumber": "cucumber-js --import ./tsx-register.js src/tests/stepDefinitions/**/*.ts",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.typecheck.json",
     "test:unit": "vitest",
     "test:unit:ci": "vitest run",
     "test:playwright": "playwright install chromium && playwright test --config src/playwright.config.ts -j1",

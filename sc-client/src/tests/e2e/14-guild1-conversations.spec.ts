@@ -70,6 +70,22 @@ async function addNodeToParent(
 }
 
 test.describe('Guild 1 quest conversations', () => {
+  test('Only the Game leader sees the quest roles', async ({ page }) => {
+    const questRoles = page.getByTestId('quest-role');
+    const gameChannels = page.getByText('Game Channels');
+
+    await signInPage(guildCreator1, page);
+    await page.goto('http://localhost:9090/quest/1');
+    await page.click('button[name="rightdrawerBtn"]');
+    await expect(questRoles.filter({ hasText: 'Game leader' })).toBeVisible();
+
+    await signInPage(player1, page);
+    await page.goto('http://localhost:9090/quest/1');
+    await page.click('button[name="rightdrawerBtn"]');
+    await expect(gameChannels).toBeVisible();
+    await expect(questRoles).toHaveCount(0);
+  });
+
   test('GuildCreator1 adds question node as Game leader', async ({ page }) => {
     await signInPage(guildCreator1, page);
     await addNodeToParent(page, firstNode.title!, guildCreator1QuestConv.title, guildCreator1QuestConv.conv, 'question');

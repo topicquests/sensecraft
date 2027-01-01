@@ -215,6 +215,7 @@
 </template>
 
 <script setup lang="ts">
+import axios from 'axios';
 // Imports
 import { waitUserLoaded } from '../app-access';
 import {
@@ -469,9 +470,14 @@ async function addGuildAdmin(member: PublicMember) {
     guildMembership!.permissions.pop();
     $q.notify({
       type: 'negative',
-      message: 'Could not add guild admin: ' + error.response.data.message,
+      message: 'Could not add guild admin: ' + errorMessage(error),
     });
   }
+}
+function errorMessage(error: unknown): string {
+  if (axios.isAxiosError(error))
+    return error.response?.data?.message ?? error.message;
+  return String(error);
 }
 async function removeGuildAdmin(member: PublicMember) {
   const id = member.id;
@@ -498,7 +504,7 @@ async function removeGuildAdmin(member: PublicMember) {
     guildMembership!.permissions.push(permission_enum.guildAdmin);
     $q.notify({
       type: 'negative',
-      message: 'Could not remove guild admin: ' + error.response.data.message,
+      message: 'Could not remove guild admin: ' + errorMessage(error),
     });
   }
 }

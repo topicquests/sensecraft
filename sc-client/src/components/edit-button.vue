@@ -35,6 +35,7 @@ const canEditComputed = computed(() => {
   if (props.questId == null) return false;
   const quest = questStore.getQuestById(props.questId!);
   if (quest && (!quest.is_playing || quest.status === 'finished')) return false;
+  if (props.nodeId == null) return false;
   return conversationStore.canEdit(props.nodeId);
 });
 

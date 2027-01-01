@@ -42,9 +42,11 @@
         <q-list>
           <q-item
             v-for="role in questRoles"
-            :key="role.id"
-            :label="role.name"
-          />
+            :key="role.id!"
+            data-testid="quest-role"
+          >
+            <q-item-section>{{ role.name }}</q-item-section>
+          </q-item>
         </q-list>
       </q-card>
     </div>

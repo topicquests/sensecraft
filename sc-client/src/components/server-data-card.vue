@@ -1,6 +1,6 @@
 <template>
   <div>
-    <q-card class="q-pa-md q-mb-xl" id="card" bordered>
+    <q-card v-if="serverData" class="q-pa-md q-mb-xl" id="card" bordered>
       <div class="q-mb-sm">
         <q-card-section horizontal>
           <q-input
@@ -206,6 +206,7 @@ const serverData = ref(serverDataStore.getServerData);
 const $q = useQuasar();
 
 async function doUpdateServerData() {
+  if (!serverData.value) return;
   try {
     await serverDataStore.updateServerData(serverData.value);
     $q.notify({ type: 'positive', message: 'Server data updated' });

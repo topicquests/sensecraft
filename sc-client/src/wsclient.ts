@@ -28,7 +28,7 @@ export class WSClient {
     this.questStore = useQuestStore();
     this.guildStore = useGuildStore();
 
-    function shouldReconnect(event, ws) {
+    function shouldReconnect(event: Event, ws: RobustWebSocket) {
       if (event.type === 'online') return 0;
       return Math.pow(1.5, ws.attempts) * 500;
     }
@@ -52,7 +52,7 @@ export class WSClient {
     });
     this.ws.addEventListener('message', async (event: Event) => {
       console.log('WS<-', (event as MessageEvent).data);
-      await this.onMessage(event);
+      await this.onMessage(event as MessageEvent);
     });
     this.ws.addEventListener('close', () => {
       console.log('Disconnected from server');
@@ -88,10 +88,10 @@ export class WSClient {
     else if (id === false) this._send('QUEST');
     else this._send(`QUEST ${id}`);
   }
-  async onMessage(event) {
+  async onMessage(event: MessageEvent) {
     const parts = /^([CUD]) (\w+) (\d+)$/.exec(event.data);
     if (!parts) {
-      console.error(`Unknown ws event: ${event}`);
+      console.error(`Unknown ws event: ${String(event.data)}`);
       return;
     }
     const [_, crud, otype, id_s] = parts;
@@ -137,7 +137,7 @@ export class WSClient {
           await this.memberStore.fetchLoginUser();
         break;
       default:
-        console.warn(`Unhandled ws event: ${event}`);
+        console.warn(`Unhandled ws event: ${String(event.data)}`);
     }
   }
 }

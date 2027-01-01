@@ -169,7 +169,9 @@ const guildId = computed(() => {
   return casting ? casting.guild_id : undefined;
 });
 const questMember = computed(() =>
-  questStore.isQuestMember(QuestActionProps.questId),
+  QuestActionProps.questId === undefined
+    ? undefined
+    : questStore.isQuestMember(QuestActionProps.questId),
 );
 
 const myGuilds = (onlyAsLeader = false) => {

@@ -44,7 +44,7 @@ export function resetIfMemberChanged(member_id: number | undefined): void {
 }
 
 export default defineBoot(async ({ app }) => {
-  let userLoadedResolve: ((member: Member | null) => void) | null = null;
+  let userLoadedResolve: (member: Member | null) => void = () => {};
 
   app.config.globalProperties.$userLoaded = new Promise<Member | null>(
     (resolve) => {
@@ -55,7 +55,7 @@ export default defineBoot(async ({ app }) => {
   const memberStore = useMemberStore();
   const member = await memberStore.ensureLoginUser();
 
-  userLoadedResolve?.(member ?? null);
+  userLoadedResolve((member as Member | undefined) ?? null);
   if (member) {
     const prevTokenExpiry = Number.parseInt(
       window.localStorage.getItem('tokenExpiry') ?? '0',

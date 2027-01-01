@@ -320,13 +320,13 @@ export const useQuestStore = defineStore('quest', {
         const castingRoles = useMembersStore().getPlayersRoles(member_id);
         if (!castingRoles) return false;
 
-        const gameLeaderRole = useRoleStore().getRoleByName('Game leader');
-        if (!gameLeaderRole) return false;
-
-        // Check if member has Game leader role in this quest
-        return castingRoles.some(cr =>
-          cr.role_id === gameLeaderRole.id &&
-          cr.quest_id === quest_id
+        // Same rule as the channel_roles_select_policy on the server
+        const roleStore = useRoleStore();
+        return castingRoles.some(
+          (cr) =>
+            cr.quest_id === quest_id &&
+            cr.guild_id === guild_id &&
+            roleStore.getRoleById(cr.role_id)?.name === 'Game leader',
         );
       },
   },

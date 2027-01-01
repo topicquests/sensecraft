@@ -234,7 +234,7 @@ import { useRoleStore } from '../stores/role';
 import { useBaseStore } from '../stores/baseStore';
 import { waitUserLoaded } from '../app-access';
 
-import { ConversationNode } from '../types';
+import { ConversationNode, GuildData } from '../types';
 import {
   ibis_node_type_list,
   ibis_node_type_type,
@@ -259,7 +259,7 @@ const baseStore = useBaseStore();
 const ready = ref(false);
 const questHeaderCollapsed = ref(false);
 const questId = ref<number | undefined>();
-const myPlayingGuilds = ref([]);
+const myPlayingGuilds = ref<GuildData[]>([]);
 const selectedIbisTypes = ref<ibis_node_type_type[]>([]);
 const childIbisTypes = ref<ibis_node_type_type[]>([...ibis_node_type_list]);
 const editable = ref(true);
@@ -315,10 +315,12 @@ watch(selectedNodeId, () => {
 // --- Node Form Ref ---
 function nodeFormRef(nodeId: string | number) {
   return (
-    el: Element | ComponentPublicInstance<{ setFocus: () => void }> | null,
+    el: Element | ComponentPublicInstance | null,
   ) => {
     if (el && typeof el === 'object' && '$' in el)
-      nodeForms.value[`editForm_${nodeId}`] = el;
+      nodeForms.value[`editForm_${nodeId}`] = el as ComponentPublicInstance<{
+        setFocus: () => void;
+      }>;
     else nodeForms.value[`editForm_${nodeId}`] = null;
     if (editingNodeId.value === nodeId)
       form.value = nodeForms.value[`editForm_${nodeId}`];
@@ -487,7 +489,7 @@ function calcPublicationConstraints(node: Partial<ConversationNode>) {
 
   if (node.id) {
     const children_status =
-      conversationStore.getChildrenOf(node.id)?.map((n) => n!.status) || [];
+      conversationStore.getChildrenOf(node.id)?.map((n) => n.status) || [];
     if (children_status.length > 0) {
       children_status.sort(
         (a, b) =>

@@ -52,7 +52,7 @@ const emit = defineEmits<{
   deleteRoleNodeConstraint_: [RoleNodeConstraint];
 }>();
 const RoleNodeConstraintCardProps = defineProps<{
-  roleNodeConstraint: Partial<RoleNodeConstraint>;
+  roleNodeConstraint: RoleNodeConstraint;
 }>();
 const nodeRoleNodeConstraint = computed(
   () => RoleNodeConstraintCardProps.roleNodeConstraint,
@@ -61,13 +61,13 @@ const nodeRoleNodeConstraint = computed(
 const publication_state = Object.keys(publication_state_enum);
 const ibis_node_type = Object.keys(ibis_node_type_enum);
 
-function addRoleNodeConstraint_(nodeRoleNodeConstraint) {
+function addRoleNodeConstraint_(nodeRoleNodeConstraint: RoleNodeConstraint) {
   emit('addRoleNodeConstraint_', nodeRoleNodeConstraint);
 }
-function updateRoleNodeConstraint_(nodeRoleNodeConstraint) {
+function updateRoleNodeConstraint_(nodeRoleNodeConstraint: RoleNodeConstraint) {
   emit('updateRoleNodeConstraint_', nodeRoleNodeConstraint);
 }
-function deleteRoleNodeConstraint_(nodeRoleNodeConstraint) {
+function deleteRoleNodeConstraint_(nodeRoleNodeConstraint: RoleNodeConstraint) {
   emit('deleteRoleNodeConstraint_', nodeRoleNodeConstraint);
 }
 </script>

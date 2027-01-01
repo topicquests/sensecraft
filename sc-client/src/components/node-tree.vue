@@ -457,11 +457,11 @@ function isNodeFormInstance(
 
 function nodeFormRef(nodeId: string | number) {
   return (
-    el: Element | ComponentPublicInstance<{ setFocus: () => void }> | null,
+    el: Element | ComponentPublicInstance | null,
   ) => {
     const key = `editForm_${nodeId}`;
     if (el && typeof el === 'object' && '$' in el) {
-      nodeForms.value[key] = el;
+      nodeForms.value[key] = el as NodeFormInstance;
     } else {
       nodeForms.value[key] = null;
     }
@@ -946,8 +946,8 @@ function calcPublicationConstraints(node: Partial<ConversationNode>) {
     }
     if (node.id) {
       const children_status = conversationStore
-        .getChildrenOf(node.id)!
-        .map((n) => n!.status);
+        .getChildrenOf(node.id)
+        .map((n) => n.status);
       if (children_status.length > 0) {
         children_status.sort(
           (a, b) =>

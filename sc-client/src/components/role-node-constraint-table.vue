@@ -2,7 +2,7 @@
   <div v-if="role">
     <q-table
       :title="RoleNodeConstraintTableProps.title"
-      :rows="RoleNodeConstraintTableProps.role.role_node_constraint"
+      :rows="RoleNodeConstraintTableProps.role.role_node_constraint ?? []"
       :columns="columns"
     >
       <template v-slot:body="props">

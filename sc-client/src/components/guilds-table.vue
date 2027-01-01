@@ -60,22 +60,12 @@
                   params: { guild_id: props.row.id },
                 }"
               >
-                <span v-if="false">
-                  <!-- my guild is playing at least a game with me -->
-                  Playing
-                  <!-- link to guild is already there. -->
-                </span>
-                <span v-else-if="0">
-                  <!-- my guild registering for a game -->
-                  Recruiting
-                  <!-- link to guild is already there. -->
-                </span>
-                <span v-else-if="''">
-                  <!-- a guild registering for a game, I'm not in any guild -->
-                  Joinable
-                  <!-- link to guild is already there. -->
-                </span>
-                <span v-else>View</span>
+                <!-- TODO: show the status instead of View:
+                  Playing: my guild is playing at least a game with me
+                  Recruiting: my guild is registering for a game
+                  Joinable: a guild registering for a game, I'm not in any guild
+                -->
+                <span>View</span>
               </router-link>
               <router-link
                 v-if="

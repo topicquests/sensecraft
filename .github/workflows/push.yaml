@@ -61,6 +61,7 @@ jobs:
         working-directory: ./sc-client
         run: |
           npm run prepare
+          npm run typecheck
           npm run test:unit
       - name: Run Playwright tests
         working-directory: ./sc-client

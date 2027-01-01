@@ -74,7 +74,7 @@ const emit = defineEmits<{
 }>();
 
 const RoleCardProps = defineProps<{
-  role: Role;
+  role: Partial<Role>;
   edit: boolean;
   guild_id?: number;
 }>();

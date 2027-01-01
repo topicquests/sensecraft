@@ -1,0 +1,6 @@
+{
+  "extends": "./.quasar/tsconfig.json",
+  "compilerOptions": { "strict": true },
+  "include": ["./.quasar/*.d.ts", "./src/**/*"],
+  "exclude": ["./src/tests", "./src/components/HelloWorld.vue"]
+}

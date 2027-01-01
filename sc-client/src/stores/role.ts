@@ -30,10 +30,6 @@ export const useRoleStore = defineStore('role', {
 
   getters: {
     getRoleById: (state: RoleState) => (id: number) => state.role[id],
-    getRoleByName:
-      (state: RoleState) =>
-      (id: number, name: string): Role | undefined =>
-        Object.values(state.role).find((role) => role.name === name),
     getRoles: (state: RoleState) =>
       Object.values(state.role).sort((a, b) => a.name.localeCompare(b.name)),
     getRoleNodeConstraintsByRoleId: (state: RoleState) => (id: number) =>
